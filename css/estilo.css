@@ -1,0 +1,83 @@
+:root {
+    --branco: #FFFFFF;
+    --fundo: #F5F5F5;
+    --preto: #111111;
+    --cinza: #777777;
+    --cinza-claro: #dddddd;
+    --verde: #24523D;
+    --verde-claro: #74e59e;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--preto);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* BARRA DE NAVEGAÇÃO */
+
+.navbar {
+    width: 100%;
+    height: 70px;
+
+    background-color: var(--branco);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    border-bottom: 1px solid var(--cinza-claro);
+}
+
+/* LOGO DO SITE, AINDA PODE SER ALTERADA */
+
+.logo {
+    color: var(--preto);
+
+    font-size: 30px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+/* CONTROLE PARA:  INICIO, MASCULINO, ETC... */
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: var(--preto);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* CONTROLA OS ICONES DA NAVBAR */
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* ESTILO PARA OS ICONES */
+
+.icone {
+    color: var(--preto);
+    cursor: pointer;
+}

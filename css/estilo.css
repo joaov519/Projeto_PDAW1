@@ -122,7 +122,7 @@ a {
 }
 
 .cabecalho {
-    background-color: var(--branco);
+    background-color: var(--cinza-claro);
     color: var(--preto);
     display: flex;
     flex-direction: column; /* Alinha os itens em coluna (um embaixo do outro) */
@@ -130,6 +130,11 @@ a {
     justify-content: center;/* Centraliza na vertical */
     text-align: center;
     padding: 28px 20px;
+}
+
+.logo {
+    width: 200px;
+    height: auto;
 }
 
 .rodape {
@@ -167,7 +172,7 @@ a {
 
 .capa {
   height: 110px;
-  background: linear-gradient(135deg,var(--verde), var(--verde-claro));
+  background: linear-gradient(135deg,var(--preto), var(--cinza));
 }
 
 .corpo  { flex: 1;  padding: 18px; }

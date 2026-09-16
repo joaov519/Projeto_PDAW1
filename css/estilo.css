@@ -120,7 +120,7 @@ a {
 }
 
 .cabecalho {
-    background: linear-gradient(135deg, var(--preto), var(--cinza-claro);
+    background: linear-gradient(135deg, var(--preto), var(--cinza-claro));
     color: var(--preto);
     display: flex;
     flex-direction: column; /* Alinha os itens em coluna (um embaixo do outro) */

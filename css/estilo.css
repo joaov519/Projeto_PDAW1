@@ -4,6 +4,7 @@
     --preto: #111111;
     --cinza: #777777;
     --cinza-claro: #dddddd;
+    --vermelho-escuro: #8B0000;
     
 }
 
@@ -98,9 +99,9 @@ a {
   font: inherit;  cursor: pointer;
 }
 .filtro:hover {
-  background: var(--cinza-claro);
-  border-color: var(--cinza-claro);  
-  color: var(--preto);
+  background: var(--vermelho-escuro);
+  border-color: var(--vermelho-escuro);  
+  color: var(--branco);
 }
 .filtro:active {
     transform: scale(0.97);
@@ -110,7 +111,7 @@ a {
   outline: 3px solid var(--cinza);  outline-offset: 2px;
 }
 .filtro:first-child {
-  background: var(--cinza-claro);  color: #fff;
+  background: var(--vermelho-escuro);  color: #fff;
   border-color: var(--cinza-claro);
 }
 .busca {
@@ -120,7 +121,7 @@ a {
 }
 
 .cabecalho {
-    background: linear-gradient(135deg, var(--preto), var(--cinza-claro));
+    background: url("../img/logo/backgroundmuro.png");
     color: var(--preto);
     display: flex;
     flex-direction: column; /* Alinha os itens em coluna (um embaixo do outro) */

@@ -91,9 +91,10 @@ a {
   display: flex;  flex-wrap: wrap;
   align-items: center;  gap: 8px;
   max-width: 1320px;  margin: 0 auto;  padding: 16px 16px 12px;
+  font-family: "Bebas Neue", sans-serif;
 }
 .filtro {
-  padding: 8px 14px;  border-radius: 999px;
+  padding: 8px 14px;
   border: 1px solid var(--cinza-claro);
   background: var(--branco);  color: var(--preto);
   font: inherit;  cursor: pointer;
@@ -163,7 +164,7 @@ a {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 24px rgba(22,32,47,.12);
-  border-color: var(--cinza-claro);
+  border-color: var(--vermelho-escuro);
 }
 .card:nth-child(2n) {
     border-radius: 12px;

@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <header class="cabecalho">
@@ -21,9 +22,12 @@
         <button class="filtro" type="button">Calças</button>
         <button class="filtro" type="button">Bermudas</button>
         <button class="filtro" type="button">Acessórios</button>
-        <input class="busca" type="search" aria-label="Pesquisa" placeholder="O que você procura?">
-        <button class="btn-busca" type="button"><img src="./icons/search-icon.svg" alt="icone de busca"></button>
+        <form action="busca" class="form-busca">
+            <input class="busca" type="search" aria-label="Pesquisa" placeholder="O que você procura?">
+            <button class="btn-busca" type="button"><img class="icon-busca" src="./icons/search-icon.svg" alt="icone de busca"></button>
+        </form>
     </nav>
+    <p id="contador" class="contador">Contando peças…</p>
     <div class="main-content">
         <div class="galeria">
             <article class="card">

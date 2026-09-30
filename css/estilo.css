@@ -117,15 +117,25 @@ a {
   border-bottom: 2px solid var(--vermelho-escuro);
 }
 
-.busca {
+.form-busca {
   flex: 1 1 199px;  min-width: 0;
+  align-content: center;
   padding: 9px 14px;
   border: 1px solid var(--cinza-claro);
+}
+.busca{
+  border: none;
+  background-color: transparent;
 }
 
 .btn-busca {
   border: none;
   background-color: transparent;
+}
+.icon-busca{
+  padding-top: 5px;
+  width: 20px;
+  height: 20px;
 }
 
 .cabecalho {
@@ -210,6 +220,13 @@ a {
 
 .rodape-card .link {
     color: var(--preto);
+}
+
+#contador{
+  text-align: center;
+  margin: 10px 10px;
+  font-family: "Bebas Neue", sans-serif;
+  color: #8B0000;
 }
 
 @media (min-width: 40rem) {

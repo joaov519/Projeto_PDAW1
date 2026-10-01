@@ -14,3 +14,22 @@ else{
 }
 
 document.querySelector('#contador').textContent = mensagem;
+
+let cotacaoDolar = Number(window.prompt("Qual a cotação do dólar hoje? (ex: 5.40)"));
+
+const valShortAzul = 199.90;
+const valShortPreto = 189.90;
+const valCalcaNylon = 219.90;
+const valCalcaJogger = 119.90;
+
+document.getElementById("valShortAzul").textContent = `BRL ${valShortAzul.toFixed(2)}`;
+document.getElementById("usdShortAzul").textContent = `USD ${(valShortAzul / cotacaoDolar).toFixed(2)}`;
+
+document.getElementById("valShortPreto").textContent = `BRL ${valShortPreto.toFixed(2)}`;
+document.getElementById("usdShortPreto").textContent = `USD ${(valShortPreto / cotacaoDolar).toFixed(2)}`;
+
+document.getElementById("valCalcaNylon").textContent = `BRL ${valCalcaNylon.toFixed(2)}`;
+document.getElementById("usdCalcaNylon").textContent = `USD ${(valCalcaNylon / cotacaoDolar).toFixed(2)}`;
+
+document.getElementById("valCalcaJogger").textContent = `BRL ${valCalcaJogger.toFixed(2)}`;
+document.getElementById("usdCalcaJogger").textContent = `USD ${(valCalcaJogger / cotacaoDolar).toFixed(2)}`;

@@ -17,16 +17,6 @@ document.querySelector('#contador').textContent = mensagem;
 
 let cotacaoDolar = 5.40;
 
-const digitado = window.prompt("Qual a cotação do dólar hoje? (ex.: 5,40)");
-
-if (digitado !== null) {                              // null = clicou em Cancelar
-  const valor = Number(digitado.replace(",", "."));   // aceita vírgula ou ponto
-  if (valor > 0) {
-    cotacaoDolar = valor;
-  } else {
-    window.alert(`Valor inválido. Usando a cotação padrão: ${cotacaoDolar.toFixed(2)}`);
-  }
-}
 
 const valShortAzul = 199.90;
 const valShortPreto = 189.90;
@@ -49,12 +39,15 @@ function atualizarPrecos() {
     document.getElementById("usdCalcaJogger").textContent = `USD ${(valCalcaJogger / cotacaoDolar).toFixed(2)}`;
 
 }
-atualizarPrecos();
 
-document.getElementById("btnAplicarCotacao").addEventListener("click", function () {
+let getCotacao = function () {
   const valor = Number(document.getElementById("campoCotacao").value);
   if (valor > 0) {
     cotacaoDolar = valor;
     atualizarPrecos();
   }
-});
+};
+
+document.getElementById("btnAplicarCotacao").addEventListener("click", getCotacao);
+document.getElementById("campoCotacao").addEventListener("change", getCotacao);
+window.onload = atualizarPrecos;

@@ -8,12 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <header class="cabecalho">
         <img class="logo" src="./img/logo/logo sem fundo.png" alt="logo">
     </header>
-
+    
     <nav class="filtros" aria-label="Filtros do mural">
         <button class="filtro ativo" type="button">Todos</button>
         <button class="filtro" type="button">Camisetas</button>
@@ -21,8 +22,10 @@
         <button class="filtro" type="button">Calças</button>
         <button class="filtro" type="button">Bermudas</button>
         <button class="filtro" type="button">Acessórios</button>
-        <input class="busca" type="search" aria-label="Pesquisa" placeholder="O que você procura?">
-        <button class="btn-busca" type="button"><img src="./icons/search-icon.svg" alt="icone de busca"></button>
+        <form action="busca" class="form-busca">
+            <input class="busca" type="search" aria-label="Pesquisa" placeholder="O que você procura?">
+            <button class="btn-busca" type="button"><img class="icon-busca" src="./icons/search-icon.svg" alt="icone de busca"></button>
+        </form>
     </nav>
     <div class=" banner-container">
 
@@ -39,6 +42,7 @@
 
 
     </div>
+    <p id="contador" class="contador">Contando peças…</p>
     <div class="main-content">
         <div class="galeria">
             <article class="card">
@@ -52,8 +56,11 @@
                     </ul>
                 </div>
                 <footer class="rodape-card">
-                    <span class="valor">R$ 199,90</span>
-                    <a class="link" href="#"> + </a>
+                    <div class="valores">
+                        <span class="valor" id="valShortAzul"></span>
+                        <span class="valor" id="usdShortAzul"></span>
+                    </div>
+                    <a class="link" href="#"><img src="./icons/carrinho-de-compras.png" class="carrinho"> </a>
                     <a class="link" href="#">Comprar</a>
                 </footer>
             </article>
@@ -68,8 +75,11 @@
                     </ul>
                 </div>
                 <footer class="rodape-card">
-                    <span class="valor">R$ 189,90</span>
-                    <a class="link" href="#"> + </a>
+                    <div class="valores">
+                        <span class="valor" id="valShortPreto"></span>
+                        <span class="valor" id="usdShortPreto"></span>
+                    </div>
+                    <a class="link" href="#"><img src="./icons/carrinho-de-compras.png" class="carrinho"> </a>
                     <a class="link" href="#">Comprar</a>
                 </footer>
             </article>
@@ -84,8 +94,11 @@
                     </ul>
                 </div>
                 <footer class="rodape-card">
-                    <span class="valor">R$ 219,90</span>
-                    <a class="link" href="#"> + </a>
+                    <div class="valores">
+                        <span class="valor" id="valCalcaNylon"></span>
+                        <span class="valor" id="usdCalcaNylon"></span>
+                    </div>
+                    <a class="link" href="#"><img src="./icons/carrinho-de-compras.png" class="carrinho"> </a>
                     <a class="link" href="#">Comprar</a>
                 </footer>
             </article>
@@ -100,16 +113,24 @@
                     </ul>
                 </div>
                 <footer class="rodape-card">
-                    <span class="valor">R$ 119,90</span>
-                    <a class="link" href="#"> + </a>
+                    <div class="valores">
+                        <span class="valor" id="valCalcaJogger"></span>
+                        <span class="valor" id="usdCalcaJogger"></span>
+                    </div>
+                    <a class="link" href="#"><img src="./icons/carrinho-de-compras.png" class="carrinho"> </a>
                     <a class="link" href="#">Comprar</a>
                 </footer>
             </article>
         </div>
     </div>
+    <div class="cotacao" >
+        <label for="campoCotacao">Cotação do dólar (R$)</label>
+        <input id="campoCotacao" type="number" step="0.01" min="0.01" value="5.40">
+        <button id="btnAplicarCotacao" type="button">Aplicar cotação</button>
+    </div>
     <footer class="rodape">
         <span class="autor">JJM</span>
         <a class="link" href="#">Ver site</a>
-      </footer>
+    </footer>
 </body>
 </html>

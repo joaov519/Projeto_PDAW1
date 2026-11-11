@@ -266,3 +266,32 @@ a {
 @media (min-width: 64rem) {
   .galeria { grid-template-columns: repeat(4, 1fr); }
 }
+
+.pagina-produto {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: var(--branco);
+  border: 1px solid var(--cinza-claro);
+}
+
+.produto-imagens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.produto-imagens img {
+  width: 260px;
+  height: 260px;
+  object-fit: scale-down;
+  border: 1px solid var(--cinza-claro);
+}
+
+.produto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

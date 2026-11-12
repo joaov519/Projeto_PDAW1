@@ -4,6 +4,17 @@ let cotacaoDolar = 5.40;
 const galeria = document.querySelector(".galeria");
 const contador = document.querySelector("#contador");
 
+const track = document.querySelector('.banner-slides');
+const slides = Array.from(track.children);
+const botaoProximo = document.getElementById('btn-proximo');
+const botaoAnterior = document.getElementById('btn-anterior');
+
+let indiceAtual = 0;
+
+function atualizarCarrossel() {
+    const larguraSlide = slides[0].getBoundingClientRect().width;
+    track.style.transform = `translateX(-${indiceAtual * larguraSlide}px)`;
+}
 //Busca os produtos e a cotação do arquivo JSON
 async function carregarProdutosDoJSON() {
   try {
@@ -84,5 +95,21 @@ btnTop.addEventListener("click", function() {
   });
 });
 
+
+botaoProximo.addEventListener('click', () => {
+    indiceAtual++;
+    if (indiceAtual >= slides.length) {
+        indiceAtual = 0;
+    }
+    atualizarCarrossel();
+});
+
+botaoAnterior.addEventListener('click', () => {
+    indiceAtual--;
+    if (indiceAtual < 0) {
+        indiceAtual = slides.length - 1;
+    }
+    atualizarCarrossel();
+});
 // Inicia carregando os produtos quando a página abrir (usando o mesmo nome da função!)
 window.onload = carregarProdutosDoJSON;

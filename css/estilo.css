@@ -514,3 +514,59 @@ html {
     align-items: flex-start;
   }
 }
+
+.painel-carrinho {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(360px, 100%);
+  height: 100%;
+  padding: 24px;
+  background-color: var(--branco);
+  border-left: 4px solid var(--vermelho-escuro);
+  box-shadow: var(--sombra-card);
+  overflow-y: auto;
+  z-index: 400;
+}
+
+.painel-carrinho h2 {
+  margin-bottom: 16px;
+}
+
+.painel-carrinho ul {
+  list-style: none;
+  padding: 0;
+}
+
+.painel-carrinho li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cinza-claro);
+}
+
+.total-carrinho {
+  margin: 16px 0;
+  font-weight: 700;
+}
+
+.painel-carrinho li span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.painel-carrinho button {
+  margin-right: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--cinza-claro);
+  border-radius: 4px;
+  background-color: var(--branco);
+  cursor: pointer;
+}
+
+.painel-carrinho button:hover {
+  border-color: var(--vermelho-escuro);
+}
+
+.painel-carrinho button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

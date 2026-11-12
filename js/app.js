@@ -1,4 +1,7 @@
-
+const STORAGE_KEYS = {
+  CATALOGO: "gjjm_catalogo",
+  COTACAO: "gjjm_cotacao"
+};
 const cards = document.querySelectorAll('.card');
 const qntPecas = cards.length;
 

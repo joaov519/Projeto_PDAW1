@@ -51,3 +51,31 @@ let getCotacao = function () {
 document.getElementById("btnAplicarCotacao").addEventListener("click", getCotacao);
 document.getElementById("campoCotacao").addEventListener("change", getCotacao);
 window.onload = atualizarPrecos;
+
+const track = document.querySelector('.banner-slides');
+const slides = Array.from(track.children);
+const botaoProximo = document.getElementById('btn-proximo');
+const botaoAnterior = document.getElementById('btn-anterior');
+
+let indiceAtual = 0;
+
+function atualizarCarrossel() {
+    const larguraSlide = slides[0].getBoundingClientRect().width;
+    track.style.transform = `translateX(-${indiceAtual * larguraSlide}px)`;
+}
+
+botaoProximo.addEventListener('click', () => {
+    indiceAtual++;
+    if (indiceAtual >= slides.length) {
+        indiceAtual = 0;
+    }
+    atualizarCarrossel();
+});
+
+botaoAnterior.addEventListener('click', () => {
+    indiceAtual--;
+    if (indiceAtual < 0) {
+        indiceAtual = slides.length - 1;
+    }
+    atualizarCarrossel();
+});

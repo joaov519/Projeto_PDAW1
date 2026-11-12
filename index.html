@@ -4,673 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja de Roupas</title>
-    <link rel="stylesheet" href="./css/estilo.css">
+    <title>SwagStore | Loja de Roupas</title>
+
+     <link rel="apple-touch-icon-precomposed" sizes="57x57" href="./icons/favicons/apple-touch-icon-57x57.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="./icons/favicons/apple-touch-icon-114x114.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="./icons/favicons/apple-touch-icon-72x72.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="./icons/favicons/apple-touch-icon-144x144.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="60x60" href="./icons/favicons/apple-touch-icon-60x60.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="./icons/favicons/apple-touch-icon-120x120.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="./icons/favicons/apple-touch-icon-76x76.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="./icons/favicons/apple-touch-icon-152x152.png" />
+    <link rel="icon" type="image/png" href="./icons/favicons/favicon-196x196.png" sizes="196x196" />
+    <link rel="icon" type="image/png" href="./icons/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/png" href="./icons/favicons/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="./icons/favicons/favicon-16x16.png" sizes="16x16" />
+    <link rel="icon" type="image/png" href="./icons/favicons/favicon-128.png" sizes="128x128" />
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./css/estilo.css">
+    
     <script src="js/app.js" defer></script>
 </head>
 
 <body>
     <header class="cabecalho">
-        <img class="logo" src="./img/logo/logo sem fundo.png" alt="logo">
+        <img class="logo" src="./img/logo/logo sem fundo.png" alt="logo Swag">
     </header>
 
-    <nav class="filtros" aria-label="Filtros do mural">
+    <nav class="filtros" aria-label="Filtros do catalogo">
         <button class="filtro ativo" type="button">Todos</button>
         <button class="filtro" type="button">Camisetas</button>
         <button class="filtro" type="button">Casacos</button>
         <button class="filtro" type="button">Calças</button>
         <button class="filtro" type="button">Bermudas</button>
         <button class="filtro" type="button">Acessórios</button>
-        <form action="busca" class="form-busca">
-            <input class="busca" type="search" aria-label="Pesquisa" placeholder="O que você procura?">
-            <button class="btn-busca" type="button"><img class="icon-busca" src="./icons/search-icon.svg"
-                    alt="icone de busca"></button>
+        
+        <form class="form-busca" id="form-busca" role="search">
+            <input 
+                class="busca" 
+                id="input-busca" 
+                type="search" 
+                aria-label="Pesquisa" 
+                placeholder="Buscar camiseta, calça, moletom..."
+            >
+            <button class="btn-busca" type="submit" aria-label="Buscar" title="Buscar peça">
+                <svg class="icon-busca" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                </svg>
+            </button>
         </form>
+        
+        <div class="acoes-topo">
+            <select id="select-ordenacao" class="select-ordenacao" aria-label="Ordenar produtos">
+                <option value="padrao">Ordenar: Destaques</option>
+                <option value="menor-preco">Menor Preço</option>
+                <option value="maior-preco">Maior Preço</option>
+                <option value="nome-az">Nome (A - Z)</option>
+            </select>
+            
+            <button class="btn-historico-pedidos" id="btn-abrir-pedidos" type="button" aria-label="Ver histórico de pedidos">
+                Meus Pedidos (<span id="contador-pedidos">0</span>)
+            </button>
+            
+            <button class="btn-abrir-carrinho" id="btn-abrir-carrinho" type="button" aria-label="Abrir carrinho de compras" title="Abrir carrinho de compras">
+                <svg class="icon-carrinho-topo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1.5"></circle>
+                    <circle cx="19" cy="21" r="1.5"></circle>
+                    <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
+                </svg>
+                <span class="texto-btn-carrinho">Carrinho</span>
+                <span class="badge-carrinho" id="contador-carrinho">0</span>
+            </button>
+        </div>
     </nav>
-
-    <div class="banner-container">
-    <div class="banner-slides">
-        <div class="slide ativo"><img src="img/banners/bnbone1.png" alt="Banner 1"></div>
-        <div class="slide"><img src="img/banners/Banner urbano SWAG em graffiti.png" alt="Banner 2"></div>
-    </div>
+        
+        <div class="banner-container">
+            <div class="banner-slides">
+                <div class="slide ativo"><img src="img/banners/bnbone1.png" alt="Banner 1"></div>
+                <div class="slide"><img src="img/banners/Banner urbano SWAG em graffiti.png" alt="Banner 2"></div>
+            </div>
     
     <button id="btn-anterior" class="seta seta-esq">&#10094;</button>
     <button id="btn-proximo" class="seta seta-dir">&#10095;</button>
 </div>
+    <main class="main-content">
 
-    <p id="contador" class="contador">Contando peças…</p>
-    <div class="main-content">
-        <div class="galeria">
-            <!-- 1. Bermuda Jeans Azul -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/bermudas/bermuda_jeans_jortsStreetBusiness_azul_frente.webp"
-                        alt="Bermuda Jeans Azul">
-                    <h2 class="titulo">Bermuda Jeans Jorts Street Business</h2>
-                    <p class="resumo">Bermuda Jeans Jorts Street Business Azul</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valShortAzul"></span>
-                        <span class="valor" id="usdShortAzul"></span>
-                    </div>
-                    <a class="link" href="produto.html#shortAzul"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#shortAzul">Comprar</a>
-                </footer>
-            </article>
+        <section class="barra-info-loja" aria-label="Informações do catálogo e câmbio">
+            <p id="contador" class="contador">Contando peças…</p>
+        </section>
+        <section class="galeria" id="galeria-produtos" aria-live="polite">
+            <!-- Cards serao gerados aqui por javascript -->
+        </section>
+    </main>
 
-            <!-- 2. Bermuda Jeans Preta -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/bermudas/bermuda_jeans_jortsStreetBusiness_preta_frente.webp"
-                        alt="Bermuda Jeans Preta">
-                    <h2 class="titulo">Bermuda Jeans Jorts Street Business</h2>
-                    <p class="resumo">Bermuda Jeans Jorts Street Business Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valShortPreto"></span>
-                        <span class="valor" id="usdShortPreto"></span>
-                    </div>
-                    <a class="link" href="produto.html#shortPreto"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#shortPreto">Comprar</a>
-                </footer>
-            </article>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-            <!-- 3. Shorts Disturb Cursive -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/bermudas/shorts_disturbCursive_preto_frente.webp"
-                        alt="Shorts Disturb Cursive Preto">
-                    <h2 class="titulo">Shorts Disturb Cursive</h2>
-                    <p class="resumo">Shorts Disturb Cursive Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valShortsDisturb"></span>
-                        <span class="valor" id="usdShortsDisturb"></span>
-                    </div>
-                    <a class="link" href="produto.html#shortsDisturb"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#shortsDisturb">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 4. Shorts Street Business Logo -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/bermudas/shorts_streetBusinessLogo_preto_frente.webp"
-                        alt="Shorts Street Business Logo Preto">
-                    <h2 class="titulo">Shorts Street Business Logo</h2>
-                    <p class="resumo">Shorts Street Business Logo Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valShortsSBLogo"></span>
-                        <span class="valor" id="usdShortsSBLogo"></span>
-                    </div>
-                    <a class="link" href="produto.html#shortsSBLogo"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#shortsSBLogo">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 5. Calça Disturb Chase Nylon -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/calcas/calca_disturbChaseNylon_preta_frente.webp" alt="Calça Preta">
-                    <h2 class="titulo">Calça Disturb Chase Nylon</h2>
-                    <p class="resumo">Calça Disturb Chase Nylon Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCalcaNylon"></span>
-                        <span class="valor" id="usdCalcaNylon"></span>
-                    </div>
-                    <a class="link" href="produto.html#calcaNylon"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#calcaNylon">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 6. Calça Jogger Sufgang 3M -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/calcas/calca_JoggerSufgang3M_preta_verso.webp" alt="Calça Jogger Preta">
-                    <h2 class="titulo">Calça Jogger Sufgang 3M</h2>
-                    <p class="resumo">Calça Jogger Sufgang 3M Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCalcaJogger"></span>
-                        <span class="valor" id="usdCalcaJogger"></span>
-                    </div>
-                    <a class="link" href="produto.html#calcaJogger"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#calcaJogger">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 7. Calça Jeans Barra Crew -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/calcas/calcaJeans_BarraCrewLocalXGlobal_azul_frente.webp"
-                        alt="Calça Jeans Barra Crew">
-                    <h2 class="titulo">Calça Jeans Barra Crew Local X Global</h2>
-                    <p class="resumo">Calça Jeans Barra Crew Local X Global Azul</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCalcaBarraCrew"></span>
-                        <span class="valor" id="usdCalcaBarraCrew"></span>
-                    </div>
-                    <a class="link" href="produto.html#calcaBarraCrew"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#calcaBarraCrew">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 8. Calça Moletom Take-Off -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/calcas/calcaMoletom_takeOffTK_F_marrom_frente.webp" alt="Calça Moletom Take-Off">
-                    <h2 class="titulo">Calça Moletom Take-Off TK_F</h2>
-                    <p class="resumo">Calça Moletom Take-Off TK_F Marrom</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCalcaTakeOff"></span>
-                        <span class="valor" id="usdCalcaTakeOff"></span>
-                    </div>
-                    <a class="link" href="produto.html#calcaTakeOff"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#calcaTakeOff">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 9. Calça Tupode Leisure Chino -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/calcas/calca_TupodeLeisureChino_jeansSky_azul_frente.webp"
-                        alt="Calça Tupode Leisure Chino">
-                    <h2 class="titulo">Calça Tupode Leisure Chino Jeans Sky</h2>
-                    <p class="resumo">Calça Tupode Leisure Chino Jeans Sky Azul</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCalcaTupode"></span>
-                        <span class="valor" id="usdCalcaTupode"></span>
-                    </div>
-                    <a class="link" href="produto.html#calcaTupode"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#calcaTupode">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 10. Camisa de Botão Sufgang -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camisaBotao_Sufgang1400DC_frente.webp" alt="Camisa de Botão Sufgang">
-                    <h2 class="titulo">Camisa de Botão Sufgang 1.400 D.C.</h2>
-                    <p class="resumo">Camisa de Botão Sufgang 1.400 D.C.</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisaSufgang"></span>
-                        <span class="valor" id="usdCamisaSufgang"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisaSufgang"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisaSufgang">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 11. Camiseta Disturb Snakeskin -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_disturbSnakeskin_preta_frente.webp"
-                        alt="Camiseta Disturb Snakeskin">
-                    <h2 class="titulo">Camiseta Disturb Snakeskin</h2>
-                    <p class="resumo">Camiseta Disturb Snakeskin Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaSnakeskin"></span>
-                        <span class="valor" id="usdCamisetaSnakeskin"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaSnakeskin"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaSnakeskin">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 12. Camiseta No Future Barber Shop -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_NoFuture_BarberShop_preta_frente.webp"
-                        alt="Camiseta No Future Barber Shop">
-                    <h2 class="titulo">Camiseta No Future Barber Shop</h2>
-                    <p class="resumo">Camiseta No Future Barber Shop Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaNoFuture"></span>
-                        <span class="valor" id="usdCamisetaNoFuture"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaNoFuture"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaNoFuture">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 13. Camiseta Palla World Electrocut -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_PallaWorld_Electrocut_preta_frente.webp"
-                        alt="Camiseta Palla World Electrocut">
-                    <h2 class="titulo">Camiseta Palla World Electrocut</h2>
-                    <p class="resumo">Camiseta Palla World Electrocut Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaPalla"></span>
-                        <span class="valor" id="usdCamisetaPalla"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaPalla"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaPalla">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 14. Camiseta SB Mugshot -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/Camiseta_SBmugshot_verso.webp" alt="Camiseta SB Mugshot">
-                    <h2 class="titulo">Camiseta SB Mugshot</h2>
-                    <p class="resumo">Camiseta SB Mugshot</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaMugshot"></span>
-                        <span class="valor" id="usdCamisetaMugshot"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaMugshot"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaMugshot">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 15. Camiseta Street Business Jet Set -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_StreetBusiness_JetSet_preta_frente.webp"
-                        alt="Camiseta Street Business Jet Set">
-                    <h2 class="titulo">Camiseta Street Business Jet Set</h2>
-                    <p class="resumo">Camiseta Street Business Jet Set Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaJetSet"></span>
-                        <span class="valor" id="usdCamisetaJetSet"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaJetSet"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaJetSet">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 16. Camiseta Street Business Not Be Destroyed -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_StreetBusiness_NotBeDestroyed_branca_frente.webp"
-                        alt="Camiseta Not Be Destroyed">
-                    <h2 class="titulo">Camiseta Street Business Not Be Destroyed</h2>
-                    <p class="resumo">Camiseta Street Business Not Be Destroyed Branca</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaNotBeDestroyed"></span>
-                        <span class="valor" id="usdCamisetaNotBeDestroyed"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaNotBeDestroyed"><img
-                            src="./icons/carrinho-de-compras.png" class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaNotBeDestroyed">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 17. Camiseta Street Business Scarface -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_StreetBusiness_Scarface_preta_frente.webp"
-                        alt="Camiseta Scarface">
-                    <h2 class="titulo">Camiseta Street Business Scarface</h2>
-                    <p class="resumo">Camiseta Street Business Scarface Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaScarface"></span>
-                        <span class="valor" id="usdCamisetaScarface"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaScarface"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaScarface">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 18. Camiseta Sufgang Peace Talk Off-White -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_Sufgang_PeaceTalk_offWhite_verso.webp"
-                        alt="Camiseta Peace Talk Off-White">
-                    <h2 class="titulo">Camiseta Sufgang Peace Talk Off-White</h2>
-                    <p class="resumo">Camiseta Sufgang Peace Talk Off-White</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaPeaceOff"></span>
-                        <span class="valor" id="usdCamisetaPeaceOff"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaPeaceOff"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaPeaceOff">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 19. Camiseta Sufgang Peace Talk Preta -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/camisetas/camiseta_Sufgang_PeaceTalk_preta_verso.webp"
-                        alt="Camiseta Peace Talk Preta">
-                    <h2 class="titulo">Camiseta Sufgang Peace Talk Preta</h2>
-                    <p class="resumo">Camiseta Sufgang Peace Talk Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valCamisetaPeacePreta"></span>
-                        <span class="valor" id="usdCamisetaPeacePreta"></span>
-                    </div>
-                    <a class="link" href="produto.html#camisetaPeacePreta"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#camisetaPeacePreta">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 20. Jaqueta Disturb Euro -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/jaqueta_DisturbEuro_preta_frente.webp" alt="Jaqueta Disturb Euro">
-                    <h2 class="titulo">Jaqueta Disturb Euro</h2>
-                    <p class="resumo">Jaqueta Disturb Euro Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valJaquetaDisturb"></span>
-                        <span class="valor" id="usdJaquetaDisturb"></span>
-                    </div>
-                    <a class="link" href="produto.html#jaquetaDisturb"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#jaquetaDisturb">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 21. Jaqueta Quadro Creations Atroide Zohi -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/jaqueta_QuadroCreationsAtroideZohi_preta_frente.webp"
-                        alt="Jaqueta Quadro Creations">
-                    <h2 class="titulo">Jaqueta Quadro Creations Atroide Zohi</h2>
-                    <p class="resumo">Jaqueta Quadro Creations Atroide Zohi Tela Preta</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valJaquetaQuadro"></span>
-                        <span class="valor" id="usdJaquetaQuadro"></span>
-                    </div>
-                    <a class="link" href="produto.html#jaquetaQuadro"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#jaquetaQuadro">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 22. Moletom Captive Zoi de Gato -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/moletom_CaptiveZoiDeGato_preto_frente.webp"
-                        alt="Moletom Captive Zoi de Gato">
-                    <h2 class="titulo">Moletom Captive Zoi de Gato</h2>
-                    <p class="resumo">Moletom Captive Zoi de Gato Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valMoletomCaptive"></span>
-                        <span class="valor" id="usdMoletomCaptive"></span>
-                    </div>
-                    <a class="link" href="produto.html#moletomCaptive"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#moletomCaptive">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 23. Moletom Street Business Jet Set -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/moletom_StreetBusiness_JetSet_preto_frente.webp"
-                        alt="Moletom Street Business Jet Set">
-                    <h2 class="titulo">Moletom Street Business Jet Set</h2>
-                    <p class="resumo">Moletom Street Business Jet Set Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valMoletomJetSet"></span>
-                        <span class="valor" id="usdMoletomJetSet"></span>
-                    </div>
-                    <a class="link" href="produto.html#moletomJetSet"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#moletomJetSet">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 24. Moletom Street Business Street Cats -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/moletom_StreetBusiness_StreetCats_preto_frente.webp"
-                        alt="Moletom Street Cats">
-                    <h2 class="titulo">Moletom Street Business Street Cats</h2>
-                    <p class="resumo">Moletom Street Business Street Cats Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valMoletomStreetCats"></span>
-                        <span class="valor" id="usdMoletomStreetCats"></span>
-                    </div>
-                    <a class="link" href="produto.html#moletomStreetCats"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#moletomStreetCats">Comprar</a>
-                </footer>
-            </article>
-
-            <!-- 25. Moletom Sufgang KML -->
-            <article class="card">
-                <div class="corpo">
-                    <img src="./img/casacos/moletom_Sufgang_KML_preto_frente.webp" alt="Moletom Sufgang KML">
-                    <h2 class="titulo">Moletom Sufgang KML</h2>
-                    <p class="resumo">Moletom Sufgang KML Preto</p>
-                    <ul class="tags">
-                        <p>Tamanhos: </p>
-                        <li>P</li>
-                        <li>M</li>
-                        <li>G</li>
-                    </ul>
-                </div>
-                <footer class="rodape-card">
-                    <div class="valores">
-                        <span class="valor" id="valMoletomSufgang"></span>
-                        <span class="valor" id="usdMoletomSufgang"></span>
-                    </div>
-                    <a class="link" href="produto.html#moletomSufgang"><img src="./icons/carrinho-de-compras.png"
-                            class="carrinho"> </a>
-                    <a class="link" href="produto.html#moletomSufgang">Comprar</a>
-                </footer>
-            </article>
-        </div>
-    </div>
-    <div class="cotacao">
-        <label for="campoCotacao">Cotação do dólar (R$)</label>
-        <input id="campoCotacao" type="number" step="0.01" min="0.01" value="5.40">
-        <button id="btnAplicarCotacao" type="button">Aplicar cotação</button>
-    </div>
     <footer class="rodape">
         <span class="autor">G.J.J.M - Guilherme, João, José &amp; Murilo</span>
-        <a class="link" href="#">Ver site</a>
+        <button id="back-to-top">Voltar ao topo</button>
     </footer>
 </body>
 

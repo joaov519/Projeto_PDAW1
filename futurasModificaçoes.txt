@@ -1,7 +1,0 @@
-Lojas exemplos:
-
-Street Business
-Berzerk
-
-
-1- Anexar banner com javascript no começo da pagina principal: como esta na loja stret buines por exemplo 

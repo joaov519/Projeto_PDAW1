@@ -346,9 +346,8 @@ botaoAnterior.addEventListener("click", () => {
 // Botões de Filtro de Categoria
 botoesFiltro.forEach((botao) => {
     botao.addEventListener("click", () => {
-        botoesFiltro.forEach((b) => b.classList.remove("ativo"));
-        botao.classList.add("ativo");
         categoriaSelecionada = botao.dataset.categoria;
+        botoesFiltro.forEach((b) => b.classList.toggle("ativo", b === botao));
         renderizarGaleria();
     });
 });
@@ -385,6 +384,5 @@ window.onload = async () => {
         });
     }
     await carregarDadosJSON();
+    atualizarContadorCarrinho();
 };
-
-atualizarContadorCarrinho();

@@ -216,14 +216,298 @@
             </section>
         </main>
 
-        <aside class="painel-carrinho" id="painel-carrinho" hidden>
-            <h2>Seu carrinho</h2>
-            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
-            <ul id="lista-carrinho"></ul>
-            <p class="total-carrinho">
-                Total: <span id="total-carrinho"></span>
+        <div class="overlay" id="overlay" hidden></div>
+
+        <div
+            class="modal"
+            id="modal-produto"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-titulo"
+            hidden
+        >
+            <div class="modal-caixa modal-selecao-tamanho-caixa">
+                <button
+                    class="btn-fechar modal-fechar"
+                    id="btn-fechar-modal-produto"
+                    type="button"
+                    aria-label="Fechar seleção de tamanho"
+                >
+                    &times;
+                </button>
+
+                <div class="modal-selecao-topo">
+                    <img
+                        id="modal-img-principal"
+                        class="modal-selecao-thumb"
+                        src=""
+                        alt=""
+                    />
+                    <div>
+                        <span class="modal-categoria-badge" id="modal-categoria"
+                            >Categoria</span
+                        >
+                        <h2 class="modal-titulo" id="modal-titulo">
+                            Nome da Peça
+                        </h2>
+                        <div class="valores">
+                            <span class="valor" id="modal-valor-brl">BRL 0.00</span>
+                            <span class="valor usd" id="modal-valor-usd">USD 0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-tamanhos-box">
+                    <label for="modal-select-tamanho" class="label-tamanho"
+                        >Selecione o Tamanho:</label
+                    >
+                    <select
+                        id="modal-select-tamanho"
+                        class="select-estoque-tamanho"
+                    ></select>
+                    <p class="info-estoque-tamanho" id="modal-info-estoque" hidden></p>
+                    <p class="msg-erro" id="erro-tamanho-modal" hidden>
+                        Selecione um tamanho disponível para continuar.
+                    </p>
+                </div>
+
+                <button
+                    class="btn-primario btn-bloco"
+                    id="btn-adicionar-modal"
+                    type="button"
+                >
+                    Confirmar e Adicionar ao Carrinho
+                </button>
+            </div>
+        </div>
+
+        <div
+            class="modal"
+            id="modal-checkout"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="checkout-titulo"
+            hidden
+        >
+            <div class="modal-caixa modal-checkout-caixa">
+                <button
+                    class="btn-fechar modal-fechar"
+                    id="btn-fechar-checkout"
+                    type="button"
+                    aria-label="Fechar checkout"
+                >
+                    &times;
+                </button>
+
+                <div id="checkout-conteudo-form">
+                    <h2 class="modal-titulo" id="checkout-titulo">
+                        Finalizar Pedido
+                    </h2>
+                    <p class="checkout-subtitulo">
+                        Preencha os dados de entrega e pagamento para concluir
+                        sua compra.
+                    </p>
+
+                    <form id="form-checkout" novalidate>
+                        <div class="campo-grupo">
+                            <label for="cliente-nome">Nome Completo *</label>
+                            <input
+                                type="text"
+                                id="cliente-nome"
+                                placeholder="Ex: João Silva"
+                                required
+                            />
+                            <span class="erro-campo"
+                                >Digite seu nome e sobrenome.</span
+                            >
+                        </div>
+
+                        <div class="campo-duplo">
+                            <div class="campo-grupo">
+                                <label for="cliente-email">E-mail *</label>
+                                <input
+                                    type="email"
+                                    id="cliente-email"
+                                    placeholder="seu@email.com"
+                                    required
+                                />
+                                <span class="erro-campo"
+                                    >Informe um e-mail válido.</span
+                                >
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="cliente-cep">CEP *</label>
+                                <input
+                                    type="text"
+                                    id="cliente-cep"
+                                    maxlength="9"
+                                    placeholder="00000-000"
+                                    required
+                                />
+                                <span class="erro-campo"
+                                    >CEP inválido (8 dígitos).</span
+                                >
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cliente-endereco"
+                                >Endereço Completo (Rua, Número, Bairro) *</label
+                            >
+                            <input
+                                type="text"
+                                id="cliente-endereco"
+                                placeholder="Rua Exemplo, 123 - Centro"
+                                required
+                            />
+                            <span class="erro-campo"
+                                >Preencha o endereço de entrega.</span
+                            >
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cliente-pagamento"
+                                >Forma de Pagamento *</label
+                            >
+                            <select id="cliente-pagamento" required>
+                                <option value="">Selecione...</option>
+                                <option value="PIX">PIX (Aprovação Imediata)</option>
+                                <option value="Cartão de Crédito">
+                                    Cartão de Crédito (até 6x sem juros)
+                                </option>
+                                <option value="Boleto">Boleto Bancário</option>
+                            </select>
+                            <span class="erro-campo"
+                                >Selecione uma forma de pagamento.</span
+                            >
+                        </div>
+
+                        <div class="resumo-checkout-valores">
+                            <span>Total do Pedido:</span>
+                            <div>
+                                <strong id="checkout-resumo-brl">BRL 0.00</strong>
+                                <small id="checkout-resumo-usd">(USD 0.00)</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primario btn-bloco">
+                            Confirmar Compra
+                        </button>
+                    </form>
+                </div>
+
+                <div class="checkout-sucesso" id="checkout-sucesso" hidden>
+                    <div class="icone-sucesso">&#10004;</div>
+                    <h2>Pedido Confirmado!</h2>
+                    <p id="texto-sucesso-pedido"></p>
+                    <button
+                        class="btn-primario"
+                        id="btn-voltar-loja"
+                        type="button"
+                    >
+                        Continuar Comprando
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="modal"
+            id="modal-pedidos"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pedidos-titulo"
+            hidden
+        >
+            <div class="modal-caixa modal-checkout-caixa">
+                <button
+                    class="btn-fechar modal-fechar"
+                    id="btn-fechar-pedidos"
+                    type="button"
+                    aria-label="Fechar histórico de pedidos"
+                >
+                    &times;
+                </button>
+                <h2 class="modal-titulo" id="pedidos-titulo">
+                    Histórico de Pedidos
+                </h2>
+
+                <div
+                    class="lista-historico-pedidos"
+                    id="lista-historico-pedidos"
+                ></div>
+
+                <div class="botoes-historico">
+                    <button
+                        class="btn-secundario"
+                        id="btn-restaurar-estoque"
+                        type="button"
+                    >
+                        Restaurar Estoque Inicial
+                    </button>
+                    <button
+                        class="btn-secundario"
+                        id="btn-limpar-historico"
+                        type="button"
+                    >
+                        Limpar Histórico
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <aside
+            class="carrinho-lateral"
+            id="carrinho-lateral"
+            aria-label="Carrinho de Compras"
+            aria-hidden="true"
+        >
+            <div class="carrinho-cabecalho">
+                <h2>Meu Carrinho</h2>
+                <button
+                    class="btn-fechar"
+                    id="btn-fechar-carrinho"
+                    type="button"
+                    aria-label="Fechar carrinho"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <p class="carrinho-vazio" id="carrinho-vazio">
+                Seu carrinho está vazio.
             </p>
-            <button id="btn-fechar-carrinho" type="button">Fechar</button>
+
+            <div class="carrinho-lista" id="carrinho-lista"></div>
+
+            <div class="carrinho-rodape">
+                <div class="resumo-carrinho">
+                    <div class="linha-resumo">
+                        <span>Total em Reais:</span>
+                        <strong id="carrinho-total-brl">BRL 0.00</strong>
+                    </div>
+                    <div class="linha-resumo usd">
+                        <span>Total em Dólar:</span>
+                        <strong id="carrinho-total-usd">USD 0.00</strong>
+                    </div>
+                </div>
+                <div class="botoes-carrinho">
+                    <button
+                        class="btn-primario btn-bloco"
+                        id="btn-ir-checkout"
+                        type="button"
+                    >
+                        Finalizar Compra
+                    </button>
+                    <button
+                        class="btn-secundario btn-bloco"
+                        id="btn-limpar-carrinho"
+                        type="button"
+                    >
+                        Esvaziar Carrinho
+                    </button>
+                </div>
+            </div>
         </aside>
 
         <div

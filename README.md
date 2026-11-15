@@ -11,6 +11,7 @@ Desenvolvimento front-end de uma loja de roupas.
 | Joao  | @joaov519       |    |
 | Jose | @j-elias      |       |
 | Murilo | @muriloleanz      |       |
+| Gulherme | @guibrunosf_source  |       |
  
 ## Tecnologias
  
@@ -29,16 +30,14 @@ Desenvolvimento front-end de uma loja de roupas.
 ```text
 projeto/
 ├── index.html
+├── produto.html
 ├── css/
 ├── js/
 ├── img/
-└── docs/
+├── dados/
+└── icons/
 ```
  
 ## Andamento
  
-- [ ] Estrutura das páginas
-- [ ] Estilos principais
-- [ ] Conversão de valores com JavaScript
- 
-> O quadro de tarefas completo está na aba **Projects** do repositório.
+

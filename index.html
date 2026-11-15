@@ -98,12 +98,13 @@
         </header>
 
         <nav class="filtros" aria-label="Filtros do catalogo">
-            <button class="filtro ativo" type="button">Todos</button>
-            <button class="filtro" type="button">Camisetas</button>
-            <button class="filtro" type="button">Casacos</button>
-            <button class="filtro" type="button">Calças</button>
-            <button class="filtro" type="button">Bermudas</button>
-            <button class="filtro" type="button">Acessórios</button>
+            <div class="botoes-categorias">
+                <button class="filtro ativo" type="button" data-categoria="Todos">Todos</button>
+                <button class="filtro" type="button" data-categoria="Camisetas">Camisetas</button>
+                <button class="filtro" type="button" data-categoria="Casacos">Casacos</button>
+                <button class="filtro" type="button" data-categoria="Calças">Calças</button>
+                <button class="filtro" type="button" data-categoria="Bermudas">Bermudas</button>
+            </div>
 
             <form class="form-busca" id="form-busca" role="search">
                 <input

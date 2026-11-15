@@ -1,120 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>SwagStore | Loja de Roupas</title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SwagStore | Loja de Roupas</title>
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="57x57"
+            href="./icons/favicons/apple-touch-icon-57x57.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="114x114"
+            href="./icons/favicons/apple-touch-icon-114x114.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="72x72"
+            href="./icons/favicons/apple-touch-icon-72x72.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="144x144"
+            href="./icons/favicons/apple-touch-icon-144x144.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="60x60"
+            href="./icons/favicons/apple-touch-icon-60x60.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="120x120"
+            href="./icons/favicons/apple-touch-icon-120x120.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="76x76"
+            href="./icons/favicons/apple-touch-icon-76x76.png"
+        />
+        <link
+            rel="apple-touch-icon-precomposed"
+            sizes="152x152"
+            href="./icons/favicons/apple-touch-icon-152x152.png"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="./icons/favicons/favicon-196x196.png"
+            sizes="196x196"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="./icons/favicons/favicon-96x96.png"
+            sizes="96x96"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="./icons/favicons/favicon-32x32.png"
+            sizes="32x32"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="./icons/favicons/favicon-16x16.png"
+            sizes="16x16"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="./icons/favicons/favicon-128.png"
+            sizes="128x128"
+        />
 
-     <link rel="apple-touch-icon-precomposed" sizes="57x57" href="./icons/favicons/apple-touch-icon-57x57.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="./icons/favicons/apple-touch-icon-114x114.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="./icons/favicons/apple-touch-icon-72x72.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="./icons/favicons/apple-touch-icon-144x144.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="60x60" href="./icons/favicons/apple-touch-icon-60x60.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="120x120" href="./icons/favicons/apple-touch-icon-120x120.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="76x76" href="./icons/favicons/apple-touch-icon-76x76.png" />
-    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="./icons/favicons/apple-touch-icon-152x152.png" />
-    <link rel="icon" type="image/png" href="./icons/favicons/favicon-196x196.png" sizes="196x196" />
-    <link rel="icon" type="image/png" href="./icons/favicons/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/png" href="./icons/favicons/favicon-32x32.png" sizes="32x32" />
-    <link rel="icon" type="image/png" href="./icons/favicons/favicon-16x16.png" sizes="16x16" />
-    <link rel="icon" type="image/png" href="./icons/favicons/favicon-128.png" sizes="128x128" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="./css/estilo.css">
-    
-    <script src="js/app.js" defer></script>
-</head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+            rel="stylesheet"
+        />
 
-<body>
-    <header class="cabecalho">
-        <img class="logo" src="./img/logo/logo sem fundo.png" alt="logo Swag">
-    </header>
+        <link rel="stylesheet" href="./css/estilo.css" />
 
-    <nav class="filtros" aria-label="Filtros do catalogo">
-        <button class="filtro ativo" type="button">Todos</button>
-        <button class="filtro" type="button">Camisetas</button>
-        <button class="filtro" type="button">Casacos</button>
-        <button class="filtro" type="button">Calças</button>
-        <button class="filtro" type="button">Bermudas</button>
-        <button class="filtro" type="button">Acessórios</button>
-        
-        <form class="form-busca" id="form-busca" role="search">
-            <input 
-                class="busca" 
-                id="input-busca" 
-                type="search" 
-                aria-label="Pesquisa" 
-                placeholder="Buscar camiseta, calça, moletom..."
-            >
-            <button class="btn-busca" type="submit" aria-label="Buscar" title="Buscar peça">
-                <svg class="icon-busca" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
-                </svg>
-            </button>
-        </form>
-        
-        <div class="acoes-topo">
-            <select id="select-ordenacao" class="select-ordenacao" aria-label="Ordenar produtos">
-                <option value="padrao">Ordenar: Destaques</option>
-                <option value="menor-preco">Menor Preço</option>
-                <option value="maior-preco">Maior Preço</option>
-                <option value="nome-az">Nome (A - Z)</option>
-            </select>
-            
-            <button class="btn-historico-pedidos" id="btn-abrir-pedidos" type="button" aria-label="Ver histórico de pedidos">
-                Meus Pedidos (<span id="contador-pedidos">0</span>)
-            </button>
-            
-            <button class="btn-abrir-carrinho" id="btn-abrir-carrinho" type="button" aria-label="Abrir carrinho de compras" title="Abrir carrinho de compras">
-                <svg class="icon-carrinho-topo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="9" cy="21" r="1.5"></circle>
-                    <circle cx="19" cy="21" r="1.5"></circle>
-                    <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
-                </svg>
-                <span class="texto-btn-carrinho">Carrinho</span>
-                <span class="badge-carrinho" id="contador-carrinho">0</span>
-            </button>
-        </div>
-    </nav>
-        
+        <script src="js/app.js" defer></script>
+    </head>
+
+    <body>
+        <header class="cabecalho">
+            <img
+                class="logo"
+                src="./img/logo/logo sem fundo.png"
+                alt="logo Swag"
+            />
+        </header>
+
+        <nav class="filtros" aria-label="Filtros do catalogo">
+            <button class="filtro ativo" type="button">Todos</button>
+            <button class="filtro" type="button">Camisetas</button>
+            <button class="filtro" type="button">Casacos</button>
+            <button class="filtro" type="button">Calças</button>
+            <button class="filtro" type="button">Bermudas</button>
+            <button class="filtro" type="button">Acessórios</button>
+
+            <form class="form-busca" id="form-busca" role="search">
+                <input
+                    class="busca"
+                    id="input-busca"
+                    type="search"
+                    aria-label="Pesquisa"
+                    placeholder="Buscar camiseta, calça, moletom..."
+                />
+                <button
+                    class="btn-busca"
+                    type="submit"
+                    aria-label="Buscar"
+                    title="Buscar peça"
+                >
+                    <svg
+                        class="icon-busca"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+                    </svg>
+                </button>
+            </form>
+
+            <div class="acoes-topo">
+                <select
+                    id="select-ordenacao"
+                    class="select-ordenacao"
+                    aria-label="Ordenar produtos"
+                >
+                    <option value="padrao">Ordenar: Destaques</option>
+                    <option value="menor-preco">Menor Preço</option>
+                    <option value="maior-preco">Maior Preço</option>
+                    <option value="nome-az">Nome (A - Z)</option>
+                </select>
+
+                <button
+                    class="btn-historico-pedidos"
+                    id="btn-abrir-pedidos"
+                    type="button"
+                    aria-label="Ver histórico de pedidos"
+                >
+                    Meus Pedidos (<span id="contador-pedidos">0</span>)
+                </button>
+
+                <button
+                    class="btn-abrir-carrinho"
+                    id="btn-abrir-carrinho"
+                    type="button"
+                    aria-label="Abrir carrinho de compras"
+                    title="Abrir carrinho de compras"
+                >
+                    <svg
+                        class="icon-carrinho-topo"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="21" r="1.5"></circle>
+                        <circle cx="19" cy="21" r="1.5"></circle>
+                        <path
+                            d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"
+                        ></path>
+                    </svg>
+                    <span class="texto-btn-carrinho">Carrinho</span>
+                    <span class="badge-carrinho" id="contador-carrinho">0</span>
+                </button>
+            </div>
+        </nav>
+
         <div class="banner-container">
             <div class="banner-slides">
-                <div class="slide ativo"><img src="img/banners/bnbone1.png" alt="Banner 1"></div>
-                <div class="slide"><img src="img/banners/Banner urbano SWAG em graffiti.png" alt="Banner 2"></div>
+                <div class="slide ativo">
+                    <img src="img/banners/bnbone1.png" alt="Banner 1" />
+                </div>
+                <div class="slide">
+                    <img
+                        src="img/banners/Banner urbano SWAG em graffiti.png"
+                        alt="Banner 2"
+                    />
+                </div>
             </div>
-    
-    <button id="btn-anterior" class="seta seta-esq">&#10094;</button>
-    <button id="btn-proximo" class="seta seta-dir">&#10095;</button>
-</div>
-    <main class="main-content">
 
-        <section class="barra-info-loja" aria-label="Informações do catálogo e câmbio">
-            <p id="contador" class="contador">Contando peças…</p>
-        </section>
-        <section class="galeria" id="galeria-produtos" aria-live="polite">
-            <!-- Cards serao gerados aqui por javascript -->
-        </section>
-    </main>
-    
-    <aside class="painel-carrinho" id="painel-carrinho" hidden>
-        <h2>Seu carrinho</h2>
-        <p id="carrinho-vazio">Seu carrinho está vazio.</p>
-        <ul id="lista-carrinho"></ul>
-        <p class="total-carrinho">Total: <span id="total-carrinho"></span></p>
-        <button id="btn-fechar-carrinho" type="button">Fechar</button>
-    </aside>
+            <button id="btn-anterior" class="seta seta-esq">&#10094;</button>
+            <button id="btn-proximo" class="seta seta-dir">&#10095;</button>
+        </div>
+        <main class="main-content">
+            <section
+                class="barra-info-loja"
+                aria-label="Informações do catálogo e câmbio"
+            >
+                <p id="contador" class="contador">Contando peças…</p>
+            </section>
+            <section class="galeria" id="galeria-produtos" aria-live="polite">
+                <!-- Cards serao gerados aqui por javascript -->
+            </section>
+        </main>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+        <aside class="painel-carrinho" id="painel-carrinho" hidden>
+            <h2>Seu carrinho</h2>
+            <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+            <ul id="lista-carrinho"></ul>
+            <p class="total-carrinho">
+                Total: <span id="total-carrinho"></span>
+            </p>
+            <button id="btn-fechar-carrinho" type="button">Fechar</button>
+        </aside>
 
-    <footer class="rodape">
-        <span class="autor">G.J.J.M - Guilherme, João, José &amp; Murilo</span>
-        <button id="back-to-top">Voltar ao topo</button>
-    </footer>
-</body>
+        <div
+            class="toast"
+            id="toast"
+            role="status"
+            aria-live="polite"
+            hidden
+        ></div>
 
+        <footer class="rodape">
+            <span class="autor"
+                >G.J.J.M - Guilherme, João, José &amp; Murilo</span
+            >
+            <button id="back-to-top">Voltar ao topo</button>
+        </footer>
+    </body>
 </html>

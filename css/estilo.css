@@ -201,7 +201,7 @@ body {
 }
 
 .btn-abrir-carrinho {
-    position: re ative;
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -383,6 +383,20 @@ body {
     transform: scale(1.05);
 }
 
+.badge-categoria-card {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    background-color: var(--preto);
+    color: var(--branco);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
 .titulo {
     margin: 0 0 6px;
     font-size: 1rem;
@@ -507,9 +521,7 @@ body {
 }
 
 .btn-comprar-card:active {
-    background-color: var(
-        --vermelho-hover
-    ); /* ou var(--preto) se preferir preto no hover */
+    background-color: var(--vermelho-hover);
     color: var(--branco);
 }
 
@@ -578,7 +590,6 @@ body {
 
 html {
     scroll-behavior: smooth;
-    /* Deixa a rolagem suave */
 }
 
 #back-to-top {

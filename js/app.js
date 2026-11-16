@@ -217,31 +217,56 @@ function renderizarGaleria() {
         .map((peca) => {
             const valorBRL = `BRL ${peca.preco.toFixed(2)}`;
             const valorUSD = `USD ${(peca.preco / cotacaoDolar).toFixed(2)}`;
+            const segundaFoto =
+                peca.galeria && peca.galeria.length > 1
+                    ? peca.galeria[1]
+                    : peca.imagem;
+
+            const tamanhoInicial = obterPrimeiroTamanhoComEstoque(peca);
+            const totalmenteEsgotado = !tamanhoInicial;
 
             return `
-            <article class="card">
-          <div class="corpo">
-            <div class="card-img-box">
-              <img src="${peca.imagem}" alt="${peca.nome}" loading="lazy">
-            </div>
-            <h2 class="titulo">${peca.nome}</h2>
-          </div>
-          <footer class="rodape-card">
-            <div class="valores">
-              <span class="valor">${valorBRL}</span>
-              <span class="valor usd">${valorUSD}</span>
-            </div>
-              <button class="link btn-add" type="button" data-id="${peca.id}" aria-label="Adicionar ao carrinho">
-              <svg class="icon-carrinho-card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="9" cy="21" r="1.5"></circle>
-                <circle cx="19" cy="21" r="1.5"></circle>
-                <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
-              </svg>
-             </button>
-            <a class="btn-comprar-card" href="#">Comprar</a>
-          </footer>
-        </article>
-      `;
+            <article class="card" data-id="${peca.id}">
+              <div class="corpo">
+                <div class="card-img-box">
+                  <span class="badge-categoria-card">${peca.categoria}</span>
+                  <img 
+                    src="${peca.imagem}" 
+                    data-img-frente="${peca.imagem}" 
+                    data-img-verso="${segundaFoto}" 
+                    alt="${peca.nome}" 
+                    loading="lazy"
+                  >
+                </div>
+                <h2 class="titulo">${peca.nome}</h2>
+              </div>
+              <footer class="rodape-card">
+                <div class="valores">
+                  <span class="valor">${valorBRL}</span>
+                  <span class="valor usd">${valorUSD}</span>
+                </div>
+                <div class="acoes-card">
+                  <button 
+                    class="link btn-add" 
+                    type="button" 
+                    data-id="${peca.id}" 
+                    ${totalmenteEsgotado ? "disabled style='opacity:0.4;cursor:not-allowed;'" : ""}
+                    title="${totalmenteEsgotado ? "Produto esgotado" : `Adicionar ao carrinho (${tamanhoInicial})`}"
+                    aria-label="Adicionar ao carrinho"
+                  >
+                    <svg class="icon-carrinho-card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="21" r="1.5"></circle>
+                      <circle cx="19" cy="21" r="1.5"></circle>
+                      <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
+                    </svg>
+                  </button>
+                  <a class="btn-comprar-card" href="#">
+                    ${totalmenteEsgotado ? "Esgotado" : "Comprar"}
+                  </a>
+                </div>
+              </footer>
+            </article>
+            `;
         })
         .join("");
     galeria.querySelectorAll(".btn-add").forEach((botao) => {
@@ -771,6 +796,29 @@ selectOrdenacaoEl.addEventListener("change", (e) => {
     renderizarGaleria();
 });
 
+// Troca de imagem Frente/Verso ao passar o mouse no card
+galeria.addEventListener(
+    "mouseover",
+    (e) => {
+        const img = e.target.closest("img[data-img-verso]");
+        if (img && img.dataset.imgVerso) {
+            img.src = img.dataset.imgVerso;
+        }
+    },
+    true,
+);
+
+galeria.addEventListener(
+    "mouseout",
+    (e) => {
+        const img = e.target.closest("img[data-img-frente]");
+        if (img && img.dataset.imgFrente) {
+            img.src = img.dataset.imgFrente;
+        }
+    },
+    true,
+);
+
 // Inicia carregando os produtos e verificando se veio ?categoria= na URL
 window.onload = async () => {
     const paramsUrl = new URLSearchParams(window.location.search);
@@ -787,4 +835,4 @@ window.onload = async () => {
     await carregarDadosJSON();
     atualizarContadorCarrinho();
     renderizarHistoricoPedidos();
-};
+};

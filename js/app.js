@@ -3,6 +3,7 @@ const STORAGE_KEYS = {
     COTACAO: "gjjm_cotacao",
     CARRINHO: "gjjm_carrinho",
     PEDIDOS: "gjjm_pedidos",
+    PRODUTO_ATUAL: "gjjm_produto_selecionado",
 };
 
 const TAMANHOS = ["P", "M", "G"];
@@ -228,7 +229,7 @@ function renderizarGaleria() {
             return `
             <article class="card" data-id="${peca.id}">
               <div class="corpo">
-                <div class="card-img-box">
+                <a href="./produto.html?id=${peca.id}" class="card-img-box" data-ir-produto="${peca.id}">
                   <span class="badge-categoria-card">${peca.categoria}</span>
                   <img 
                     src="${peca.imagem}" 
@@ -237,8 +238,10 @@ function renderizarGaleria() {
                     alt="${peca.nome}" 
                     loading="lazy"
                   >
-                </div>
-                <h2 class="titulo">${peca.nome}</h2>
+                </a>
+                <h2 class="titulo">
+                  <a href="./produto.html?id=${peca.id}" data-ir-produto="${peca.id}">${peca.nome}</a>
+                </h2>
               </div>
               <footer class="rodape-card">
                 <div class="valores">
@@ -260,7 +263,7 @@ function renderizarGaleria() {
                       <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
                     </svg>
                   </button>
-                  <a class="btn-comprar-card" href="#">
+                  <a class="btn-comprar-card" href="./produto.html?id=${peca.id}" data-ir-produto="${peca.id}">
                     ${totalmenteEsgotado ? "Esgotado" : "Comprar"}
                   </a>
                 </div>
@@ -818,6 +821,17 @@ galeria.addEventListener(
     },
     true,
 );
+
+galeria.addEventListener("click", (e) => {
+    const linkProduto = e.target.closest("[data-ir-produto]");
+    if (linkProduto) {
+        const idPeca = Number(linkProduto.dataset.irProduto);
+        const peca = buscarProduto(idPeca);
+        if (peca) {
+            salvar(STORAGE_KEYS.PRODUTO_ATUAL, peca);
+        }
+    }
+});
 
 // Inicia carregando os produtos e verificando se veio ?categoria= na URL
 window.onload = async () => {

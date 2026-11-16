@@ -1,63 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Detalhes da Peça | SwagStore</title>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes da Peça</title>
-    <link rel="stylesheet" href="./css/estilo.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <script src="js/app.js" defer></script>
-</head>
+        <link rel="icon" type="image/png" href="./icons/favicons/favicon-32x32.png" sizes="32x32" />
 
-<body>
-    <header class="cabecalho">
-        <a href="index.html">
-            <img class="logo" src="./img/logo/logo sem fundo.png" alt="logo">
-        </a>
-    </header>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-    <div class="main-content">
-        <div class="pagina-produto">
-            <div class="produto-imagens">
-                <img id="foto1" src="" alt="">
-                <img id="foto2" src="" alt="">
+        <link rel="stylesheet" href="./css/reset.css" />
+        <link rel="stylesheet" href="./css/estilo.css" />
+
+        <script src="./js/produto.js" defer></script>
+    </head>
+    <body>
+        <header class="cabecalho">
+            <a href="./index.html" aria-label="Voltar para a página inicial da loja">
+                <img class="logo" src="./img/logo/logo sem fundo.png" alt="Logo Swag" />
+            </a>
+        </header>
+
+        <nav class="filtros barra-topo-produto" aria-label="Navegação da página do produto">
+            <a href="./index.html" class="btn-voltar-catalogo">
+                &#8592; Voltar para o Catálogo
+            </a>
+
+            <div class="acoes-topo">
+                <button class="btn-historico-pedidos" id="btn-abrir-pedidos" type="button" aria-label="Ver histórico de pedidos">
+                    Meus Pedidos (<span id="contador-pedidos">0</span>)
+                </button>
+
+                <button class="btn-abrir-carrinho" id="btn-abrir-carrinho" type="button" aria-label="Abrir carrinho de compras" title="Abrir carrinho de compras">
+                    <svg class="icon-carrinho-topo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1.5"></circle>
+                        <circle cx="19" cy="21" r="1.5"></circle>
+                        <path d="M1.5 2h3l2.7 12.4a2 2 0 0 0 2 1.6h9.6a2 2 0 0 0 2-1.6L22.5 6H5.2"></path>
+                    </svg>
+                    <span class="texto-btn-carrinho">Carrinho</span>
+                    <span class="badge-carrinho" id="contador-carrinho">0</span>
+                </button>
             </div>
+        </nav>
 
-            <div class="produto-info">
-                <h2 id="tituloPeca" class="titulo"></h2>
-                <p id="resumoPeca" class="resumo"></p>
+        <main class="main-content container-pagina-produto">
+            <nav class="breadcrumb" aria-label="Você está em">
+                <a href="./index.html">Início</a>
+                <span>/</span>
+                <a href="./index.html" id="breadcrumb-categoria">Categoria</a>
+                <span>/</span>
+                <strong id="breadcrumb-nome">Carregando peça...</strong>
+            </nav>
 
-                <ul class="tags">
-                    <p>Tamanhos: </p>
-                    <li>P</li>
-                    <li>M</li>
-                    <li>G</li>
-                </ul>
-
-                <div class="valores">
-                    <span class="valor" id="valPeca"></span>
-                    <span class="valor" id="usdPeca"></span>
+            <section class="produto-detalhe-box" id="produto-detalhe-box">
+                <div class="produto-pagina-galeria">
+                    <div class="produto-miniaturas-coluna" id="produto-miniaturas">
+                    </div>
+                    <div class="produto-foto-principal-wrapper">
+                        <img id="produto-foto-principal" src="" alt="" />
+                    </div>
                 </div>
 
-                <a class="link" href="index.html">Voltar para a loja</a>
+                <div class="produto-pagina-info">
+                    <span class="modal-categoria-badge" id="produto-categoria">Categoria</span>
+                    <h1 class="produto-pagina-titulo" id="produto-titulo">Nome do Produto</h1>
+                    <p class="produto-codigo" id="produto-codigo">REF: #000</p>
+
+                    <div class="produto-pagina-precos">
+                        <span class="preco-brl-grande" id="produto-valor-brl">BRL 0.00</span>
+                        <span class="preco-usd-grande" id="produto-valor-usd">USD 0.00</span>
+                        <p class="parcelamento-info" id="produto-parcelamento">Em até 6x sem juros no cartão</p>
+                    </div>
+
+                    <p class="produto-pagina-descricao" id="produto-resumo"></p>
+
+                    <div class="modal-tamanhos-box">
+                        <label for="select-tamanho-produto" class="label-tamanho">Selecione o Tamanho:</label>
+                        <select class="select-estoque-tamanho" id="select-tamanho-produto" aria-label="Selecione o tamanho">
+                        </select>
+                        <p class="info-estoque-tamanho" id="info-estoque-pagina" hidden></p>
+                        <p class="msg-erro" id="erro-tamanho-pagina" hidden>Escolha um tamanho disponível antes de continuar.</p>
+                    </div>
+
+                    <div class="compra-controles-linha">
+                        <div class="seletor-qtd-pagina">
+                            <label for="qtd-produto-pagina">Qtd:</label>
+                            <div class="controle-qtd grande">
+                                <button type="button" id="btn-diminuir-qtd" aria-label="Diminuir quantidade">-</button>
+                                <span id="qtd-produto-valor">1</span>
+                                <button type="button" id="btn-aumentar-qtd" aria-label="Aumentar quantidade">+</button>
+                            </div>
+                        </div>
+
+                        <div class="botoes-acao-produto">
+                            <button class="btn-primario btn-bloco" id="btn-adicionar-pagina" type="button">
+                                Adicionar ao Carrinho
+                            </button>
+                            <button class="btn-comprar-agora btn-bloco" id="btn-comprar-agora" type="button">
+                                Comprar Agora
+                            </button>
+                        </div>
+                    </div>
+
+                    <ul class="beneficios-produto">
+                        <li><strong>&#10003; Envio Rápido:</strong> Despacho em até 24h úteis para todo o Brasil.</li>
+                        <li><strong>&#10003; Troca Fácil:</strong> 1ª troca grátis em até 30 dias.</li>
+                        <li><strong>&#10003; Qualidade Garantida:</strong> Peça original G.J.J.M Streetwear.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="relacionados-section">
+                <h2 class="titulo-secao-relacionados">Peças Relacionadas</h2>
+                <div class="galeria" id="galeria-relacionados">
+                </div>
+            </section>
+        </main>
+
+        <div class="overlay" id="overlay" hidden></div>
+
+        <aside class="carrinho-lateral" id="carrinho-lateral" aria-label="Carrinho de Compras" aria-hidden="true">
+            <div class="carrinho-cabecalho">
+                <h2>Meu Carrinho</h2>
+                <button class="btn-fechar" id="btn-fechar-carrinho" type="button" aria-label="Fechar carrinho">&times;</button>
+            </div>
+
+            <div class="carrinho-lista" id="carrinho-lista"></div>
+
+            <div class="carrinho-rodape">
+                <div class="resumo-carrinho">
+                    <div class="linha-resumo">
+                        <span>Total em Reais:</span>
+                        <strong id="carrinho-total-brl">BRL 0.00</strong>
+                    </div>
+                    <div class="linha-resumo usd">
+                        <span>Total em Dólar:</span>
+                        <strong id="carrinho-total-usd">USD 0.00</strong>
+                    </div>
+                </div>
+                <div class="botoes-carrinho">
+                    <button class="btn-primario btn-bloco" id="btn-ir-checkout" type="button">Finalizar Compra</button>
+                    <button class="btn-secundario btn-bloco" id="btn-limpar-carrinho" type="button">Esvaziar Carrinho</button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="modal" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-titulo" hidden>
+            <div class="modal-caixa modal-checkout-caixa">
+                <button class="btn-fechar modal-fechar" id="btn-fechar-checkout" type="button" aria-label="Fechar checkout">&times;</button>
+
+                <div id="checkout-conteudo-form">
+                    <h2 class="modal-titulo" id="checkout-titulo">Finalizar Pedido</h2>
+                    <p class="checkout-subtitulo">Preencha os dados de entrega e pagamento para concluir sua compra.</p>
+
+                    <form id="form-checkout" novalidate>
+                        <div class="campo-grupo">
+                            <label for="cliente-nome">Nome Completo *</label>
+                            <input type="text" id="cliente-nome" placeholder="Ex: João Silva" required />
+                            <span class="erro-campo">Digite seu nome e sobrenome.</span>
+                        </div>
+
+                        <div class="campo-duplo">
+                            <div class="campo-grupo">
+                                <label for="cliente-email">E-mail *</label>
+                                <input type="email" id="cliente-email" placeholder="seu@email.com" required />
+                                <span class="erro-campo">Informe um e-mail válido.</span>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="cliente-cep">CEP *</label>
+                                <input type="text" id="cliente-cep" maxlength="9" placeholder="00000-000" required />
+                                <span class="erro-campo">CEP inválido (8 dígitos).</span>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cliente-endereco">Endereço Completo (Rua, Número, Bairro) *</label>
+                            <input type="text" id="cliente-endereco" placeholder="Rua Exemplo, 123 - Centro" required />
+                            <span class="erro-campo">Preencha o endereço de entrega.</span>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="cliente-pagamento">Forma de Pagamento *</label>
+                            <select id="cliente-pagamento" required>
+                                <option value="">Selecione...</option>
+                                <option value="PIX">PIX (Aprovação Imediata)</option>
+                                <option value="Cartão de Crédito">Cartão de Crédito (até 6x sem juros)</option>
+                                <option value="Boleto">Boleto Bancário</option>
+                            </select>
+                            <span class="erro-campo">Selecione uma forma de pagamento.</span>
+                        </div>
+
+                        <div class="resumo-checkout-valores">
+                            <span>Total do Pedido:</span>
+                            <div>
+                                <strong id="checkout-resumo-brl">BRL 0.00</strong>
+                                <small id="checkout-resumo-usd">(USD 0.00)</small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primario btn-bloco">Confirmar Compra</button>
+                    </form>
+                </div>
+
+                <div class="checkout-sucesso" id="checkout-sucesso" hidden>
+                    <div class="icone-sucesso">&#10004;</div>
+                    <h2>Pedido Confirmado!</h2>
+                    <p id="texto-sucesso-pedido"></p>
+                    <button class="btn-primario" id="btn-voltar-loja" type="button">Continuar Comprando</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="cotacao">
-        <label for="campoCotacao">Cotação do dólar (R$)</label>
-        <input id="campoCotacao" type="number" step="0.01" min="0.01" value="5.40">
-        <button id="btnAplicarCotacao" type="button">Aplicar cotação</button>
-    </div>
+        <div class="modal" id="modal-pedidos" role="dialog" aria-modal="true" aria-labelledby="pedidos-titulo" hidden>
+            <div class="modal-caixa modal-checkout-caixa">
+                <button class="btn-fechar modal-fechar" id="btn-fechar-pedidos" type="button" aria-label="Fechar histórico de pedidos">&times;</button>
+                <h2 class="modal-titulo" id="pedidos-titulo">Histórico de Pedidos (localStorage)</h2>
+                <p class="checkout-subtitulo">Pedidos salvos no navegador com JSON + localStorage:</p>
 
-    <footer class="rodape">
-        <span class="autor">JJM</span>
-        <a class="link" href="index.html">Ver site</a>
-    </footer>
+                <div class="lista-historico-pedidos" id="lista-historico-pedidos"></div>
 
-</body>
+                <div style="margin-top: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn-secundario" id="btn-restaurar-estoque" type="button">Restaurar Estoque Inicial</button>
+                    <button class="btn-secundario" id="btn-limpar-historico" type="button">Limpar Histórico</button>
+                </div>
+            </div>
+        </div>
 
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+        <footer class="rodape">
+            <span class="autor">G.J.J.M - Guilherme, João, José &amp; Murilo</span>
+            <span>|</span>
+            <a class="link" href="./index.html">Voltar ao Catálogo</a>
+        </footer>
+    </body>
 </html>

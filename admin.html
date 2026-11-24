@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin SwagStore</title>
+    <script src="./js/admin.js" defer></script>
+</head>
+<body>
+    <nav class="crud" aria-label="Seletor CRUD">
+            <div class="botoes-crud">
+                <button class="opcao ativo" type="button">Adicionar</button>
+                <button class="opcao" type="button" data-categoria="Camisetas">Atualizar</button>
+                <button class="opcao" type="button" data-categoria="Casacos">Deletar</button>
+            </div>
+            <main class="main-content" id="main-admin">
+                <div class="conteudo" id="opcoes-content">
+                    <form>
+                        <p>
+                            <label for="nome">Nome:</label><input type="text" name="nome" id="nome">
+                        </p>
+                        <p>
+                            <label for="resumo">Resumo:</label><input type="text" name="resumo" id="resumo">
+                        </p>
+                        <p>
+                            <label for="preço">Valor BRL:</label><input type="number" name="valorBRL" id="valorBRL">
+                        </p>
+                        <p>
+                            <label for="tamanhos">Tamanhos: </label>
+                            <p>
+                                <input type="checkbox" name="tamanhoP" id="tamanhoP">
+                                <label for="P">P</label>
+                                <input type="checkbox" name="tamanhoM" id="tamanhoM">
+                                <label for="M">M</label>
+                                <input type="checkbox" name="tamanhoG" id="tamanhoG">
+                                <label for="G">G</label>
+                                <input type="checkbox" name="tamanhoGG" id="tamanhoGG">
+                                <label for="GG">GG</label>
+                            </p>
+                        </p>
+                        <p>
+                            <label for="quantidadeEstoque">Quantidade no estoque</label>
+                            <p>
+                                <label for="qnt-P">P</label>
+                                <input type="number" name="qnt-P" id="qnt-P" min="0">
+                                <label for="qnt-M">M</label>
+                                <input type="number" name="qnt-M" id="qnt-M" min="0">
+                                <label for="qnt-G">G</label>
+                                <input type="number" name="qnt-G" id="qnt-G" min="0">
+                                <label for="qnt-GG">GG</label>
+                                <input type="number" name="qnt-GG" id="qnt-GG" min="0">
+                            </p>
+                        </p>
+                        <button type="submit">Adicionar</button>
+                    </form>    
+                    <!-- gerado as opcoes aqui -->
+                </div>
+        </main>
+</body>
+</html>

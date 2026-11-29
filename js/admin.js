@@ -9,6 +9,10 @@ const STORAGE_KEYS = {
 let listaProdutos = [];
 let cotacaoDolar = 5.4;
 
+let opcaoSelecionada = "Adicionar";
+const botoesOpcao = document.querySelectorAll(".opcao");
+const opcoesContent = document.querySelector("#opcoes-content");
+
 function carregar(chave, padrao) {
     try {
         return JSON.parse(localStorage.getItem(chave)) ?? padrao;
@@ -34,6 +38,7 @@ async function carregarDadosJSON() {
     if(dadosCache && Array.isArray(dadosCache.produtos)){
         cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
         listaProdutos = dadosCache.produtos;
+        renderizarOpcoes();
         return;
     }
     const resposta = await fetch("./dados/produtos.json");
@@ -41,28 +46,99 @@ async function carregarDadosJSON() {
     listaProdutos = dados.produtos || [];
     cotacaoDolar = Number(dados.cotacaoDolar) || 5.4;
     salvarCatalogoNoStorage();
+    renderizarOpcoes();
 }
 
-const formAdicionar = document.querySelector("#form-adicionar");
-const campoNome = document.querySelector("#nome");
-const campoResumo = document.querySelector("#resumo");
-const campoCategoria = document.querySelector("#categoria");
-const campoValorBRL = document.querySelector("#valorBRL");
+function renderizarOpcoes(){
+    if(opcaoSelecionada === "Adicionar"){
+        opcoesContent.innerHTML = `
+        <form id="form-adicionar">
+                <p>
+                    <label for="nome">Nome:</label><input type="text" name="nome" id="nome">
+                </p>
+                <p>
+                    <label for="resumo">Resumo:</label><input type="text" name="resumo" id="resumo">
+                </p>
+                <p>
+                    <label for="preço">Valor BRL:</label><input type="number" step="0.01" name="valorBRL" id="valorBRL">
+                </p>
+                <p>
+                    <label for="categoria">Categoria:</label>
+                    <select name="categoria" id="categoria">
+                        <option value="Camisetas">Camisetas</option>
+                        <option value="Casacos">Casacos</option>
+                        <option value="Calças">Calças</option>
+                        <option value="Bermudas">Bermudas</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="tamanhos">Tamanhos: </label>
+                    <p class="info-tamanho">
+                        <input type="checkbox" name="tamanhoP" id="tamanhoP">
+                        <label for="P">P</label>
+                        <input type="checkbox" name="tamanhoM" id="tamanhoM">
+                        <label for="M">M</label>
+                        <input type="checkbox" name="tamanhoG" id="tamanhoG">
+                        <label for="G">G</label>
+                        <input type="checkbox" name="tamanhoGG" id="tamanhoGG">
+                        <label for="GG">GG</label>
+                    </p>
+                </p>
+                <p>
+                    <label for="quantidadeEstoque">Quantidade no estoque</label>
+                    <p class="info-qnt-estoque">
+                        <label for="qnt-P">P</label>
+                        <input type="number" name="qnt-P" id="qnt-P" min="0">
+                        <label for="qnt-M">M</label>
+                        <input type="number" name="qnt-M" id="qnt-M" min="0">
+                        <label for="qnt-G">G</label>
+                        <input type="number" name="qnt-G" id="qnt-G" min="0">
+                        <label for="qnt-GG">GG</label>
+                        <input type="number" name="qnt-GG" id="qnt-GG" min="0">
+                    </p>
+                </p>
+                <p>
+                    <label for="informar caminho da img">Caminho da img:</label>
+                    <input type="text" name="caminho-img" id="caminho-img">
+                </p>
+                <button type="submit">Adicionar</button>
+            </form> 
+        `;
 
-const checkP = document.querySelector("#tamanhoP");
-const checkM = document.querySelector("#tamanhoM");
-const checkG = document.querySelector("#tamanhoG");
-const checkGG = document.querySelector("#tamanhoGG");
-
-const inputQntP = document.querySelector("#qnt-P");
-const inputQntM = document.querySelector("#qnt-M");
-const inputQntG = document.querySelector("#qnt-G");
-const inputQntGG = document.querySelector("#qnt-GG");
-
-const campoCaminhoImg = document.querySelector("caminho-img");
+        const formAdicionar = document.querySelector("#form-adicionar");
+        formAdicionar.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+            adicionarPeca();
+            formAdicionar.reset();
+            alert("Peça adicionada com sucesso!");
+        });
+    } else if(opcaoSelecionada === "Atualizar"){
+        opcoesContent.innerHTML = `<p>Tela de Atualizar</p>`;
+    } else if(opcaoSelecionada === "Deletar"){
+        opcoesContent.innerHTML = `<p>Tela de Deletar</p>`;
+    }
+}
 
 function adicionarPeca(){
+    const campoNome = document.querySelector("#nome");
+    const campoResumo = document.querySelector("#resumo");
+    const campoCategoria = document.querySelector("#categoria");
+    const campoValorBRL = document.querySelector("#valorBRL");
+
+    const checkP = document.querySelector("#tamanhoP");
+    const checkM = document.querySelector("#tamanhoM");
+    const checkG = document.querySelector("#tamanhoG");
+    const checkGG = document.querySelector("#tamanhoGG");
+
+    const inputQntP = document.querySelector("#qnt-P");
+    const inputQntM = document.querySelector("#qnt-M");
+    const inputQntG = document.querySelector("#qnt-G");
+    const inputQntGG = document.querySelector("#qnt-GG");
+
+    const campoCaminhoImg = document.querySelector("#caminho-img");
+
     const tamanhosEscolhidos = [];
+
     if(checkP.checked) tamanhosEscolhidos.push("P");
     if(checkM.checked) tamanhosEscolhidos.push("M");
     if(checkG.checked) tamanhosEscolhidos.push("G");
@@ -72,8 +148,8 @@ function adicionarPeca(){
 
     const novaPeca = {
         id: novoId,
-        nome: campoNome.ariaValueMax.trim(),
-        resumo: campoResumo.ariaValueMax.trim(),
+        nome: campoNome.value.trim(),
+        resumo: campoResumo.value.trim(),
         categoria: campoCategoria.value,
         preco: Number(campoValorBRL.value),
         tamanhos: tamanhosEscolhidos,
@@ -91,12 +167,12 @@ function adicionarPeca(){
     salvarCatalogoNoStorage();
 }
 
-formAdicionar.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-
-    adicionarPeca();
-    formAdicionar.reset();
-    alert("Peça adicionada com sucesso!");
+botoesOpcao.forEach((botao) => {
+    botao.addEventListener("click", () => {
+        opcaoSelecionada = botao.dataset.opcao;
+        botoesOpcao.forEach((b) => b.classList.toggle("ativo", b ===botao));
+        renderizarOpcoes();
+    });
 });
 
 window.onload = () => carregarDadosJSON();

@@ -1361,6 +1361,7 @@ html {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     width: 100%;
     max-width: 1520px;
@@ -1372,6 +1373,7 @@ html {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
@@ -1415,4 +1417,26 @@ html {
 .btn-busca:focus-visible {
     outline: 2px solid var(--vermelho-escuro);
     outline-offset: 2px;
+}
+
+.main-content-admin{
+    padding: 10px;
+    
+}
+.main-content-admin p{
+    padding-bottom: 10px;
+}
+
+.main-content-admin label{
+    padding-right: 5px;
+}
+#opcoes-content{
+    display: flex;
+    justify-content: center;
+}
+.info-qnt-estoque input {
+    width: 52px;          /* Largura da caixinha (diminua ou aumente como preferir) */
+    padding: 4px 6px;     /* Altura / espaço interno */
+    text-align: center;   /* Deixa o número centralizado dentro da caixinha */
+    margin-right: 10px;   /* Dá um espacinho antes da próxima letra (M, G, GG) */
 }

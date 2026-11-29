@@ -24,64 +24,13 @@
     </header>
     <nav class="crud" aria-label="Seletor CRUD">
             <div class="botoes-crud">
-                <button class="opcao ativo" type="button">Adicionar</button>
-                <button class="opcao" type="button" data-categoria="Camisetas">Atualizar</button>
-                <button class="opcao" type="button" data-categoria="Casacos">Deletar</button>
+                <button class="opcao ativo" type="button" data-opcao="Adicionar">Adicionar</button>
+                <button class="opcao" type="button" data-opcao="Atualizar">Atualizar</button>
+                <button class="opcao" type="button" data-opcao="Deletar">Deletar</button>
             </div>
     </nav>
-    <main class="main-content" id="main-admin">
+    <main class="main-content-admin" id="main-admin">
         <div class="conteudo" id="opcoes-content">
-            <form id="form-adicionar">
-                <p>
-                    <label for="nome">Nome:</label><input type="text" name="nome" id="nome">
-                </p>
-                <p>
-                    <label for="resumo">Resumo:</label><input type="text" name="resumo" id="resumo">
-                </p>
-                <p>
-                    <label for="preço">Valor BRL:</label><input type="number" step="0.01" name="valorBRL" id="valorBRL">
-                </p>
-                <p>
-                    <label for="categoria">Categoria:</label>
-                    <select name="categoria" id="categoria">
-                        <option value="Camisetas">Camisetas</option>
-                        <option value="Casacos">Casacos</option>
-                        <option value="Calças">Calças</option>
-                        <option value="Bermudas">Bermudas</option>
-                    </select>
-                </p>
-                <p>
-                    <label for="tamanhos">Tamanhos: </label>
-                    <p class="info-tamanho">
-                        <input type="checkbox" name="tamanhoP" id="tamanhoP">
-                        <label for="P">P</label>
-                        <input type="checkbox" name="tamanhoM" id="tamanhoM">
-                        <label for="M">M</label>
-                        <input type="checkbox" name="tamanhoG" id="tamanhoG">
-                        <label for="G">G</label>
-                        <input type="checkbox" name="tamanhoGG" id="tamanhoGG">
-                        <label for="GG">GG</label>
-                    </p>
-                </p>
-                <p>
-                    <label for="quantidadeEstoque">Quantidade no estoque</label>
-                    <p class="info-qnt-estoque">
-                        <label for="qnt-P">P</label>
-                        <input type="number" name="qnt-P" id="qnt-P" min="0">
-                        <label for="qnt-M">M</label>
-                        <input type="number" name="qnt-M" id="qnt-M" min="0">
-                        <label for="qnt-G">G</label>
-                        <input type="number" name="qnt-G" id="qnt-G" min="0">
-                        <label for="qnt-GG">GG</label>
-                        <input type="number" name="qnt-GG" id="qnt-GG" min="0">
-                    </p>
-                </p>
-                <p>
-                    <label for="informar caminho da img">Caminho da img:</label>
-                    <input type="text" name="caminho-img" id="caminho-img">
-                </p>
-                <button type="submit">Adicionar</button>
-            </form>    
             <!-- gerado as opcoes aqui -->
         </div>
     </main>

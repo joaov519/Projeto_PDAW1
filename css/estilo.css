@@ -1328,6 +1328,7 @@ html {
     padding-left: 12px;
 }
 
+
 @media (max-width: 860px) {
     .produto-detalhe-box {
         grid-template-columns: 1fr;
@@ -1342,7 +1343,7 @@ html {
         flex-direction: row;
         order: 2;
     }
-
+    
     .produto-foto-principal-wrapper {
         height: 320px;
     }
@@ -1352,4 +1353,66 @@ html {
     .botoes-acao-produto {
         grid-template-columns: 1fr;
     }
+}
+
+/* admin */
+
+.crud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 24px 12px;
+}
+
+.botoes-crud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.opcao {
+    position: relative;
+    padding: 8px 14px 4px 14px;
+    border: none;
+    color: var(--preto);
+    background-color: transparent;
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.8px;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.opcao:not(.ativo)::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--vermelho-escuro);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease-out;
+}
+
+.opcao:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.opcao.ativo {
+    border-bottom: 3px solid var(--vermelho-escuro);
+    color: var(--vermelho-escuro);
+}
+
+.opcao:focus-visible,
+.busca:focus-visible,
+.btn-busca:focus-visible {
+    outline: 2px solid var(--vermelho-escuro);
+    outline-offset: 2px;
 }

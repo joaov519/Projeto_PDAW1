@@ -1419,24 +1419,153 @@ html {
     outline-offset: 2px;
 }
 
-.main-content-admin{
-    padding: 10px;
-    
-}
-.main-content-admin p{
-    padding-bottom: 10px;
+.main-content-admin {
+    padding: 20px 16px 48px;
 }
 
-.main-content-admin label{
-    padding-right: 5px;
-}
-#opcoes-content{
+#opcoes-content {
     display: flex;
     justify-content: center;
 }
+
+.card-form-admin {
+    width: 100%;
+    max-width: 620px;
+    background-color: var(--branco);
+    border: 1px solid var(--cinza-claro);
+    border-top: 4px solid var(--vermelho-escuro);
+    border-radius: 6px;
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.card-form-admin input[type="text"]:focus,
+.card-form-admin input[type="number"]:focus,
+.card-form-admin select:focus {
+    outline: none;
+    border-color: var(--vermelho-escuro);
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.12);
+}
+
+.info-tamanho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip-tamanho {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--cinza-claro);
+    border-radius: 4px;
+    background-color: var(--fundo);
+    cursor: pointer;
+    margin-bottom: 0 !important;
+    transition: border-color var(--transicao);
+}
+
+.chip-tamanho:hover {
+    border-color: var(--vermelho-escuro);
+}
+
+.chip-tamanho input {
+    accent-color: var(--vermelho-escuro);
+    cursor: pointer;
+    padding: 0;
+    border: none;
+}
+
+.info-qnt-estoque {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.item-estoque {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-estoque label {
+    font-size: 0.78rem;
+    color: var(--cinza);
+    text-align: center;
+    margin-bottom: 0;
+}
+
 .info-qnt-estoque input {
-    width: 52px;          /* Largura da caixinha (diminua ou aumente como preferir) */
-    padding: 4px 6px;     /* Altura / espaço interno */
-    text-align: center;   /* Deixa o número centralizado dentro da caixinha */
-    margin-right: 10px;   /* Dá um espacinho antes da próxima letra (M, G, GG) */
+    width: 100%;
+    padding: 8px 6px;
+    text-align: center;
+}
+
+.tabela-admin-container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.tabela-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--branco);
+}
+
+.tabela-admin th,
+.tabela-admin td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--cinza-claro);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.acoes-pos-tabela {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-alterar,
+.btn-excluir {
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--cinza-claro);
+}
+
+.btn-alterar {
+    background-color: var(--branco);
+    color: var(--preto);
+    margin-right: 6px;
+}
+
+.btn-excluir {
+    background-color: var(--vermelho-escuro);
+    color: var(--branco);
+    border-color: var(--vermelho-escuro);
+}
+
+#area-imagens {
+    margin-bottom: 20px;
+}
+
+#btn-add-img {
+    margin-top: 8px;
+    align-self: flex-start;
+}
+
+.linha-caminho-img {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.linha-caminho-img input {
+    flex: 1;
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin SwagStore</title>
+    <title>Gestão SwagStore</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -22,16 +22,29 @@
                 alt="logo Swag"
             />
     </header>
-    <nav class="crud" aria-label="Seletor CRUD">
-            <div class="botoes-crud">
-                <button class="opcao ativo" type="button" data-opcao="Adicionar">Adicionar</button>
-                <button class="opcao" type="button" data-opcao="Atualizar">Atualizar</button>
-                <button class="opcao" type="button" data-opcao="Deletar">Deletar</button>
+    <main class="main-content-admin">
+        <div class="tabela-admin-container">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Foto</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Valor BRL</th>
+                        <th>Estoque (P/M/G/GG)</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-produtos">
+                    <!-- Linhas geradas via JavaScript -->
+                </tbody>
+            </table>
+
+            <!-- Botão de Adicionar logo depois da tabela -->
+            <div class="acoes-pos-tabela">
+                <a href="./add.html" class="btn-primario">+ Adicionar Nova Peça</a>
             </div>
-    </nav>
-    <main class="main-content-admin" id="main-admin">
-        <div class="conteudo" id="opcoes-content">
-            <!-- gerado as opcoes aqui -->
         </div>
     </main>
 </body>

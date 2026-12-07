@@ -48,6 +48,16 @@ async function carregarDadosJSON() {
 const tbody = document.querySelector("#tbody-produtos");
 
 function renderizarTabela() {
+    if (listaProdutos.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align: center; padding: 24px; color: var(--cinza);">
+                    Nenhuma peça cadastrada no catálogo.
+                </td>
+            </tr>
+        `;
+        return;
+    }
     tbody.innerHTML = listaProdutos
         .map((peca) => {
             const est = peca.estoque || {};
@@ -88,6 +98,10 @@ function excluirPeca(id) {
         STORAGE_KEYS.CARRINHO,
         carrinho.filter((item) => item.id !== id),
     );
+    const produtoAtual = carregar(STORAGE_KEYS.PRODUTO_ATUAL, null);
+    if (produtoAtual && Number(produtoAtual.id) === id) {
+        localStorage.removeItem(STORAGE_KEYS.PRODUTO_ATUAL);
+    }
 
     renderizarTabela();
 }

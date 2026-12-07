@@ -65,7 +65,7 @@ async function carregarCatalogo() {
 
 function criarLinhaImagem(valorInicial = "", permiteRemover = false) {
     const linha = document.createElement("div");
-    linha.className = "campo-imagem-item";
+    linha.className = "linha-caminho-img";
 
     const input = document.createElement("input");
     input.type = "text";
@@ -78,7 +78,7 @@ function criarLinhaImagem(valorInicial = "", permiteRemover = false) {
     if (permiteRemover) {
         const btnRemover = document.createElement("button");
         btnRemover.type = "button";
-        btnRemover.className = "btn-remover-imagem";
+        btnRemover.className = "btn-secundario";
         btnRemover.textContent = "Remover";
         btnRemover.addEventListener("click", () => {
             linha.remove();
@@ -95,95 +95,97 @@ function atualizarEstadoBotaoAdicionarImagem() {
     const btnAddImg = document.getElementById("btn-adicionar-imagem");
     if (!listaImagensEl || !btnAddImg) return;
 
-    const totalCampos = listaImagensEl.querySelectorAll(".campo-imagem-item").length;
+    const totalAtual = listaImagensEl.querySelectorAll(".linha-caminho-img").length;
     btnAddImg.disabled = totalCampos >= MAX_IMAGENS;
 }
 
 function renderizarFormulario() {
     containerOpcoesEl.innerHTML = `
-        <section class="painel-cadastro-peca">
-            <h2>Adicionar Nova Peça</h2>
-            <form id="form-adicionar-peca" class="form-admin-peca" novalidate>
-                <div class="campo-form">
-                    <label for="nome">Nome da Peça *</label>
-                    <input type="text" id="nome" name="nome" required placeholder="Ex.: Camiseta Boxy Swag" />
+    <section class="card-form-admin">
+        <h2 class="modal-titulo">Adicionar Nova Peça</h2>
+        <p class="checkout-subtitulo">Preencha os dados da peça para adicionar ao catálogo da loja.</p>
+
+        <form id="form-adicionar-peca" class="form-admin-peca" novalidate>
+            <div class="campo-grupo">
+                <label for="nome">Nome da Peça *</label>
+                <input type="text" id="nome" name="nome" required placeholder="Ex.: Camiseta Boxy Swag" />
+            </div>
+
+            <div class="campo-grupo">
+                <label for="resumo">Resumo / Descrição *</label>
+                <textarea id="resumo" name="resumo" rows="3" required placeholder="Descrição curta da peça, tecido e modelagem"></textarea>
+            </div>
+
+            <div class="campo-duplo">
+                <div class="campo-grupo">
+                    <label for="categoria">Categoria *</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="Camisetas">Camisetas</option>
+                        <option value="Casacos">Casacos</option>
+                        <option value="Calças">Calças</option>
+                        <option value="Bermudas">Bermudas</option>
+                    </select>
                 </div>
 
-                <div class="campo-form">
-                    <label for="resumo">Resumo / Descrição *</label>
-                    <textarea id="resumo" name="resumo" rows="3" required placeholder="Descrição curta da peça, tecido e modelagem"></textarea>
+                <div class="campo-grupo">
+                    <label for="valorBRL">Valor BRL *</label>
+                    <input type="number" id="valorBRL" name="valorBRL" step="0.01" min="0" required placeholder="0.00" />
                 </div>
+            </div>
 
-                <div class="linha-dupla-form">
-                    <div class="campo-form">
-                        <label for="categoria">Categoria *</label>
-                        <select id="categoria" name="categoria" required>
-                            <option value="Camisetas">Camisetas</option>
-                            <option value="Casacos">Casacos</option>
-                            <option value="Calças">Calças</option>
-                            <option value="Bermudas">Bermudas</option>
-                        </select>
+            <div class="campo-grupo">
+                <label>Tamanhos disponíveis:</label>
+                <div class="info-tamanho" id="chips-tamanhos">
+                    ${TAMANHOS_DISPONIVEIS.map(
+                        (tam) => `<button type="button" class="chip-tamanho ativo" data-tamanho="${tam}">${tam}</button>`,
+                    ).join("")}
+                </div>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Quantidade no estoque por tamanho:</label>
+                <div class="info-qnt-estoque">
+                    <div class="item-estoque">
+                        <label for="qnt-P">P</label>
+                        <input type="number" id="qnt-P" min="0" step="1" value="0" />
                     </div>
-
-                    <div class="campo-form">
-                        <label for="valorBRL">Valor BRL *</label>
-                        <input type="number" id="valorBRL" name="valorBRL" step="0.01" min="0" required placeholder="0.00" />
+                    <div class="item-estoque">
+                        <label for="qnt-M">M</label>
+                        <input type="number" id="qnt-M" min="0" step="1" value="0" />
+                    </div>
+                    <div class="item-estoque">
+                        <label for="qnt-G">G</label>
+                        <input type="number" id="qnt-G" min="0" step="1" value="0" />
+                    </div>
+                    <div class="item-estoque">
+                        <label for="qnt-GG">GG</label>
+                        <input type="number" id="qnt-GG" min="0" step="1" value="0" />
                     </div>
                 </div>
+            </div>
 
-                <div class="campo-form">
-                    <span class="label-bloco">Tamanhos disponíveis</span>
-                    <div class="chips-tamanhos" id="chips-tamanhos">
-                        ${TAMANHOS_DISPONIVEIS.map(
-                            (tam) => `<button type="button" class="chip-tamanho ativo" data-tamanho="${tam}">${tam}</button>`,
-                        ).join("")}
-                    </div>
-                </div>
+            <div class="campo-grupo" id="area-imagens">
+                <label>Caminhos das imagens (até ${MAX_IMAGENS}):</label>
+                <div id="lista-campos-imagem"></div>
+                <button type="button" id="btn-adicionar-imagem" class="btn-secundario">+ Adicionar imagem</button>
+            </div>
 
-                <div class="campo-form">
-                    <span class="label-bloco">Quantidade no estoque por tamanho</span>
-                    <div class="grade-estoque-tamanhos">
-                        <div class="campo-estoque">
-                            <label for="qnt-P">Tam P</label>
-                            <input type="number" id="qnt-P" min="0" step="1" value="0" />
-                        </div>
-                        <div class="campo-estoque">
-                            <label for="qnt-M">Tam M</label>
-                            <input type="number" id="qnt-M" min="0" step="1" value="0" />
-                        </div>
-                        <div class="campo-estoque">
-                            <label for="qnt-G">Tam G</label>
-                            <input type="number" id="qnt-G" min="0" step="1" value="0" />
-                        </div>
-                        <div class="campo-estoque">
-                            <label for="qnt-GG">Tam GG</label>
-                            <input type="number" id="qnt-GG" min="0" step="1" value="0" />
-                        </div>
-                    </div>
-                </div>
+            <p id="msg-erro-form" class="msg-erro" hidden></p>
 
-                <div class="campo-form">
-                    <label>Caminhos das imagens (até ${MAX_IMAGENS})</label>
-                    <div id="lista-campos-imagem" class="lista-campos-imagem"></div>
-                    <button type="button" id="btn-adicionar-imagem" class="btn-secundario">+ Adicionar imagem</button>
-                </div>
-
-                <p id="msg-erro-form" class="msg-erro" hidden></p>
-
-                <div class="acoes-form-admin">
-                    <button type="submit" id="btn-salvar-peca" class="btn-primario">Salvar Peça</button>
-                    <a href="./admin.html" class="btn-secundario">Cancelar</a>
-                </div>
-            </form>
-        </section>
-    `;
+            <div class="acoes-form-admin">
+                <button type="submit" id="btn-salvar-peca" class="btn-primario">Salvar Peça</button>
+                <a href="./admin.html" class="btn-secundario">Cancelar</a>
+            </div>
+        </form>
+    </section>
+`;
 
     const listaImagensEl = document.getElementById("lista-campos-imagem");
     listaImagensEl.append(criarLinhaImagem("", false));
 
     const btnAddImg = document.getElementById("btn-adicionar-imagem");
     btnAddImg.addEventListener("click", () => {
-        const totalAtual = listaImagensEl.querySelectorAll(".campo-imagem-item").length;
+        const totalAtual = listaImagensEl.querySelectorAll(".linha-caminho-img").length;
         if (totalAtual >= MAX_IMAGENS) {
             atualizarEstadoBotaoAdicionarImagem();
             return;
@@ -272,6 +274,12 @@ function adicionarPeca() {
 
     if (dados.valorRaw === "" || Number.isNaN(dados.preco) || dados.preco < 0) {
         erroEl.textContent = "Informe um valor em BRL válido (maior ou igual a 0).";
+        erroEl.hidden = false;
+        return;
+    }
+
+    if (dados.tamanhos.length === 0) {
+        erroEl.textContent = "Selecione pelo menos um tamanho disponível.";
         erroEl.hidden = false;
         return;
     }

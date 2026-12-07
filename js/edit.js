@@ -13,6 +13,20 @@ let cotacaoDolar = 5.4;
 
 const opcoesContent = document.querySelector("#opcoes-content");
 
+let timerAviso = null;
+
+function mostrarAviso(texto) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = texto;
+    toast.hidden = false;
+
+    clearTimeout(timerAviso);
+    timerAviso = setTimeout(() => {
+        toast.hidden = true;
+    }, 3000);
+}
+
 function carregar(chave, padrao) {
     try {
         return JSON.parse(localStorage.getItem(chave)) ?? padrao;
@@ -122,7 +136,7 @@ function renderizarFormularioEdicao(peca) {
     opcoesContent.innerHTML = `
         <section class="card-form-admin">
             <h2 class="modal-titulo">Alterar Peça #${peca.id}</h2>
-            <form id="form-editar">
+            <form id="form-editar" novalidate>
                 <div class="campo-grupo">
                     <label for="nome">Nome:</label>
                     <input type="text" name="nome" id="nome" required />
@@ -330,6 +344,12 @@ function alterarPeca(id) {
         erroEl.hidden = false;
         return;
     }
+    
+    if (dados.tamanhos.length === 0) {
+        erroEl.textContent = "Selecione pelo menos um tamanho disponível.";
+        erroEl.hidden = false;
+        return;
+    }
 
     erroEl.hidden = true;
 
@@ -354,8 +374,10 @@ function alterarPeca(id) {
         return;
     }
 
-    alert("Peça alterada com sucesso!");
-    window.location.href = "./admin.html";
+    mostrarAviso(`Peça "${dados.nome}" alterada com sucesso!`);
+    setTimeout(() => {
+        window.location.href = "./admin.html";
+    }, 500);
 }
 
 window.addEventListener("DOMContentLoaded", async () => {

@@ -982,11 +982,17 @@ html {
 }
 
 .campo-grupo input,
-.campo-grupo select {
+.campo-grupo select,
+.campo-grupo textarea {
     padding: 9px 12px;
     border: 1px solid var(--cinza-claro);
     border-radius: 4px;
     font-size: 0.92rem;
+    font-family: inherit;
+}
+
+.campo-grupo textarea {
+    resize: vertical;
 }
 
 .campo-grupo.invalido input,
@@ -1441,7 +1447,8 @@ html {
 
 .card-form-admin input[type="text"]:focus,
 .card-form-admin input[type="number"]:focus,
-.card-form-admin select:focus {
+.card-form-admin select:focus,
+.card-form-admin textarea:focus {
     outline: none;
     border-color: var(--vermelho-escuro);
     box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.12);
@@ -1468,6 +1475,14 @@ html {
 
 .chip-tamanho:hover {
     border-color: var(--vermelho-escuro);
+}
+
+.chip-tamanho.ativo,
+.chip-tamanho:has(input:checked) {
+    background-color: var(--vermelho-escuro);
+    border-color: var(--vermelho-escuro);
+    color: var(--branco);
+    font-weight: 700;
 }
 
 .chip-tamanho input {
@@ -1506,6 +1521,7 @@ html {
     max-width: 1200px;
     margin: 24px auto;
     padding: 0 16px;
+    overflow-x: auto;
 }
 
 .tabela-admin {
@@ -1568,4 +1584,21 @@ html {
 
 .linha-caminho-img input {
     flex: 1;
+}
+
+#btn-adicionar-imagem {
+    margin-top: 8px;
+    align-self: flex-start;
+}
+
+.acoes-form-admin {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.acoes-form-admin .btn-primario,
+.acoes-form-admin .btn-secundario {
+    flex: 1;
+    text-align: center;
 }

@@ -33,7 +33,13 @@ function salvarCatalogoNoStorage() {
 
 let listaProdutos = [];
 let cotacaoDolar = 5.4;
-let carrinho = carregar(STORAGE_KEYS.CARRINHO, []).filter((i) => i && i.chave);
+let carrinho = carregar(STORAGE_KEYS.CARRINHO, [])
+    .filter((item) => item && item.id && item.tamanho)
+    .map((item) => ({
+        id: Number(item.id),
+        tamanho: item.tamanho,
+        qtd: Number(item.qtd ?? item.quantidade) || 1,
+    }));
 let historicoPedidos = carregar(STORAGE_KEYS.PEDIDOS, []);
 
 let pecaAtual = null;
@@ -82,7 +88,6 @@ const modalPedidosEl = document.querySelector("#modal-pedidos");
 const btnFecharPedidosEl = document.querySelector("#btn-fechar-pedidos");
 const listaHistoricoPedidosEl = document.querySelector("#lista-historico-pedidos");
 const btnLimparHistoricoEl = document.querySelector("#btn-limpar-historico");
-const btnRestaurarEstoqueEl = document.querySelector("#btn-restaurar-estoque");
 
 const modalCheckoutEl = document.querySelector("#modal-checkout");
 const btnFecharCheckoutEl = document.querySelector("#btn-fechar-checkout");
@@ -126,7 +131,7 @@ function darBaixaNoEstoque(itensComprados) {
                 ...prod.estoque,
                 [item.tamanho]: Math.max(
                     0,
-                    (prod.estoque[item.tamanho] ?? 0) - item.quantidade,
+                    (prod.estoque[item.tamanho] ?? 0) - item.qtd,
                 ),
             };
             return { ...prod, estoque: novoEstoque };
@@ -138,12 +143,9 @@ function darBaixaNoEstoque(itensComprados) {
 async function carregarDadosJSON(forcarReset = false) {
     if (!forcarReset) {
         const dadosCache = carregar(STORAGE_KEYS.CATALOGO, null);
-        if (
-            dadosCache &&
+        if (dadosCache &&
             dadosCache.versaoEstoque === 1 &&
-            Array.isArray(dadosCache.produtos) &&
-            dadosCache.produtos.length > 0 &&
-            dadosCache.produtos[0].estoque
+            Array.isArray(dadosCache.produtos)
         ) {
             cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
             listaProdutos = dadosCache.produtos;
@@ -180,7 +182,8 @@ function obterProdutoDaUrlOuStorage() {
     const objSalvo = carregar(STORAGE_KEYS.PRODUTO_ATUAL, null);
     if (objSalvo) {
         const atualizado = buscarProduto(objSalvo.id);
-        return atualizado || objSalvo;
+        if (atualizado) return atualizado;
+        localStorage.removeItem(STORAGE_KEYS.PRODUTO_ATUAL);
     }
 
     return listaProdutos[0] || null;
@@ -341,9 +344,8 @@ function renderizarRelacionados() {
         .join("");
 }
 
-function buscarItemCarrinho(chave) {
-    return carrinho.filter((item) => item.chave === chave)[0];
-}
+const mesmoItem = (item, id, tamanho) =>
+    item.id === id && item.tamanho === tamanho;
 
 function adicionarAoCarrinho(peca, tamanho, qtd = 1) {
     const estoqueMax = obterEstoqueTamanho(peca, tamanho);
@@ -352,9 +354,10 @@ function adicionarAoCarrinho(peca, tamanho, qtd = 1) {
         return false;
     }
 
-    const chave = `${peca.id}-${tamanho}`;
-    const existente = buscarItemCarrinho(chave);
-    const jaNoCarrinho = existente ? existente.quantidade : 0;
+    const existente = carrinho.filter((item) =>
+        mesmoItem(item, peca.id, tamanho),
+    )[0];
+    const jaNoCarrinho = existente ? existente.qtd : 0;
 
     if (jaNoCarrinho + qtd > estoqueMax) {
         mostrarAviso(
@@ -365,21 +368,12 @@ function adicionarAoCarrinho(peca, tamanho, qtd = 1) {
 
     if (existente) {
         carrinho = carrinho.map((item) =>
-            item.chave === chave
-                ? { ...item, quantidade: item.quantidade + qtd }
+            mesmoItem(item, peca.id, tamanho)
+                ? { ...item, qtd: item.qtd + qtd }
                 : item,
         );
     } else {
-        const novoItem = {
-            chave,
-            id: peca.id,
-            nome: peca.nome,
-            preco: peca.preco,
-            imagem: peca.imagem,
-            tamanho,
-            quantidade: qtd,
-        };
-        carrinho = [...carrinho, novoItem];
+        carrinho = [...carrinho, { id: peca.id, tamanho, qtd }];
     }
 
     atualizarCarrinho();
@@ -387,14 +381,14 @@ function adicionarAoCarrinho(peca, tamanho, qtd = 1) {
     return true;
 }
 
-function alterarQuantidadeCarrinho(chave, delta) {
-    const item = buscarItemCarrinho(chave);
+function alterarQuantidadeCarrinho(id, tamanho, delta) {
+    const item = carrinho.filter((i) => mesmoItem(i, id, tamanho))[0];
     if (!item) return;
 
     if (delta > 0) {
         const peca = buscarProduto(item.id);
         const estoqueMax = obterEstoqueTamanho(peca, item.tamanho);
-        if (item.quantidade + delta > estoqueMax) {
+        if (item.qtd + delta > estoqueMax) {
             mostrarAviso(
                 `Estoque máximo atingido (${estoqueMax} un. disponíveis no tamanho ${item.tamanho}).`,
             );
@@ -404,15 +398,15 @@ function alterarQuantidadeCarrinho(chave, delta) {
 
     carrinho = carrinho
         .map((i) =>
-            i.chave === chave ? { ...i, quantidade: i.quantidade + delta } : i,
+            mesmoItem(i, id, tamanho) ? { ...i, qtd: i.qtd + delta } : i,
         )
-        .filter((i) => i.quantidade > 0);
+        .filter((i) => i.qtd > 0);
 
     atualizarCarrinho();
 }
 
-function removerDoCarrinho(chave) {
-    carrinho = carrinho.filter((i) => i.chave !== chave);
+function removerDoCarrinho(id, tamanho) {
+    carrinho = carrinho.filter((i) => !mesmoItem(i, id, tamanho));
     atualizarCarrinho();
 }
 
@@ -425,7 +419,7 @@ function esvaziarCarrinho() {
 function totalUnidadesCarrinho() {
     let total = 0;
     carrinho.forEach((item) => {
-        total += item.quantidade;
+        if (buscarProduto(item.id)) total += item.qtd;
     });
     return total;
 }
@@ -433,12 +427,16 @@ function totalUnidadesCarrinho() {
 function totalValorCarrinho() {
     let total = 0;
     carrinho.forEach((item) => {
-        total += item.preco * item.quantidade;
+        const peca = buscarProduto(item.id);
+        if (peca) total += peca.preco * item.qtd;
     });
     return total;
 }
 
 function atualizarInterfaceCarrinho() {
+    const itensValidos = carrinho.filter((item) =>
+        Boolean(buscarProduto(item.id)),
+    );
     contadorCarrinhoEl.textContent = totalUnidadesCarrinho();
 
     const totalReais = totalValorCarrinho();
@@ -447,7 +445,7 @@ function atualizarInterfaceCarrinho() {
     checkoutResumoBrlEl.textContent = formatarBRL(totalReais);
     checkoutResumoUsdEl.textContent = `(${formatarUSD(totalReais / cotacaoDolar)})`;
 
-    if (carrinho.length === 0) {
+    if (itensValidos.length === 0) {
         carrinhoListaEl.innerHTML = `
             <div class="estado-vazio">
                 <p>Seu carrinho está vazio.</p>
@@ -461,28 +459,29 @@ function atualizarInterfaceCarrinho() {
     btnIrCheckoutEl.disabled = false;
     btnIrCheckoutEl.style.opacity = "1";
 
-    carrinhoListaEl.innerHTML = carrinho
-        .map(
-            (item) => `
+    carrinhoListaEl.innerHTML = itensValidos
+        .map((item) => {
+            const peca = buscarProduto(item.id);
+            return `
             <div class="item-carrinho">
-                <img src="${item.imagem}" alt="${item.nome}">
+                <img src="${peca.imagem}" alt="${peca.nome}">
                 <div class="item-carrinho-info">
-                    <h4>${item.nome}</h4>
+                    <h4>${peca.nome}</h4>
                     <p class="item-carrinho-meta">
-                        Tam: <strong>${item.tamanho}</strong> | ${formatarBRL(item.preco)} (${formatarUSD(item.preco / cotacaoDolar)})
+                        Tam: <strong>${item.tamanho}</strong> | ${formatarBRL(peca.preco)} (${formatarUSD(peca.preco / cotacaoDolar)})
                     </p>
                     <div class="item-carrinho-controles">
                         <div class="controle-qtd">
-                            <button type="button" data-qtd-acao="diminuir" data-chave="${item.chave}">-</button>
-                            <span>${item.quantidade}</span>
-                            <button type="button" data-qtd-acao="aumentar" data-chave="${item.chave}">+</button>
+                            <button type="button" data-qtd-acao="diminuir" data-id="${item.id}" data-tamanho="${item.tamanho}">-</button>
+                            <span>${item.qtd}</span>
+                            <button type="button" data-qtd-acao="aumentar" data-id="${item.id}" data-tamanho="${item.tamanho}">+</button>
                         </div>
-                        <button type="button" class="btn-remover-item" data-remover-chave="${item.chave}">Remover</button>
+                        <button type="button" class="btn-remover-item" data-remover-id="${item.id}" data-remover-tamanho="${item.tamanho}">Remover</button>
                     </div>
                 </div>
             </div>
-        `,
-        )
+        `;
+        })
         .join("");
 }
 
@@ -539,7 +538,7 @@ function renderizarHistoricoPedidos() {
                 <p><strong>Pagamento:</strong> ${pedido.pagamento} | <strong>CEP:</strong> ${pedido.cep}</p>
                 <ul>
                     ${pedido.itens
-                        .map((i) => `<li>${i.quantidade}x ${i.nome} (Tam: ${i.tamanho})</li>`)
+                        .map((i) => `<li>${i.qtd ?? i.quantidade ?? 1}x ${i.nome} (Tam: ${i.tamanho})</li>`)
                         .join("")}
                 </ul>
                 <p><strong>Total:</strong> ${pedido.totalBRL} (${pedido.totalUSD})</p>
@@ -687,24 +686,23 @@ btnFecharPedidosEl.addEventListener("click", fecharTodosModais);
 overlayEl.addEventListener("click", fecharTodosModais);
 btnLimparHistoricoEl.addEventListener("click", limparHistoricoPedidos);
 
-if (btnRestaurarEstoqueEl) {
-    btnRestaurarEstoqueEl.addEventListener("click", async () => {
-        await carregarDadosJSON(true);
-        renderizarPaginaProduto();
-        mostrarAviso("Estoque inicial restaurado com sucesso!");
-    });
-}
-
 carrinhoListaEl.addEventListener("click", (e) => {
     const btnQtd = e.target.closest("[data-qtd-acao]");
     if (btnQtd) {
         const delta = btnQtd.dataset.qtdAcao === "aumentar" ? 1 : -1;
-        alterarQuantidadeCarrinho(btnQtd.dataset.chave, delta);
+        alterarQuantidadeCarrinho(
+            Number(btnQtd.dataset.id),
+            btnQtd.dataset.tamanho,
+            delta,
+        );
         return;
     }
-    const btnRemover = e.target.closest("[data-remover-chave]");
+    const btnRemover = e.target.closest("[data-remover-id]");
     if (btnRemover) {
-        removerDoCarrinho(btnRemover.dataset.removerChave);
+        removerDoCarrinho(
+            Number(btnRemover.dataset.removerId),
+            btnRemover.dataset.removerTamanho,
+        );
     }
 });
 
@@ -744,7 +742,17 @@ formCheckoutEl.addEventListener("submit", (evento) => {
         data: new Date().toLocaleString("pt-BR"),
         totalBRL: formatarBRL(totalReais),
         totalUSD: formatarUSD(totalReais / cotacaoDolar),
-        itens: [...carrinho],
+        itens: carrinho.filter((item) => Boolean(buscarProduto(item.id)))
+            .map((item) => {
+                const peca = buscarProduto(item.id);
+                return {
+                    id: item.id,
+                    nome: peca.nome,
+                    tamanho: item.tamanho,
+                    qtd: item.qtd,
+                    preco: peca.preco,
+                };
+            }),
     };
 
     adicionarPedido(novoPedido);

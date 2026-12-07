@@ -45,9 +45,13 @@ const mesmoItem = (item, id, tamanho) =>
 
 let listaProdutos = [];
 let cotacaoDolar = 5.4;
-let carrinho = carregar(STORAGE_KEYS.CARRINHO, []).filter(
-    (item) => item.tamanho,
-);
+let carrinho = carregar(STORAGE_KEYS.CARRINHO, [])
+    .filter((item) => item && item.id && item.tamanho)
+    .map((item) => ({
+        id: Number(item.id),
+        tamanho: item.tamanho,
+        qtd: Number(item.qtd ?? item.quantidade) || 1,
+    }));
 let historicoPedidos = carregar(STORAGE_KEYS.PEDIDOS, []);
 
 const galeria = document.querySelector(".galeria");
@@ -91,7 +95,6 @@ const modalPedidosEl = document.getElementById("modal-pedidos");
 const btnFecharPedidosEl = document.getElementById("btn-fechar-pedidos");
 const listaHistoricoPedidosEl = document.getElementById("lista-historico-pedidos");
 const btnLimparHistoricoEl = document.getElementById("btn-limpar-historico");
-const btnRestaurarEstoqueEl = document.getElementById("btn-restaurar-estoque");
 
 const modalCheckoutEl = document.getElementById("modal-checkout");
 const btnFecharCheckoutEl = document.getElementById("btn-fechar-checkout");
@@ -116,6 +119,14 @@ function atualizarCarrossel() {
     track.style.transform = `translateX(-${indiceAtual * larguraSlide}px)`;
 }
 
+function sincronizarCarrinhoComCatalogo() {
+    const filtrado = carrinho.filter((item) => Boolean(buscarProduto(item.id)));
+    if (filtrado.length !== carrinho.length) {
+        carrinho = filtrado;
+        salvar(STORAGE_KEYS.CARRINHO, carrinho);
+    }
+}
+
 // Busca os produtos do localStorage (se já houver cache) ou do arquivo JSON
 async function carregarDadosJSON(forcarReset = false) {
     if (!forcarReset) {
@@ -123,12 +134,11 @@ async function carregarDadosJSON(forcarReset = false) {
         if (
             dadosCache &&
             dadosCache.versaoEstoque === 1 &&
-            Array.isArray(dadosCache.produtos) &&
-            dadosCache.produtos.length > 0 &&
-            dadosCache.produtos[0].estoque
+            Array.isArray(dadosCache.produtos)
         ) {
             cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
             listaProdutos = dadosCache.produtos;
+            sincronizarCarrinhoComCatalogo(); 
             atualizarContador();
             renderizarGaleria();
             return;
@@ -143,6 +153,7 @@ async function carregarDadosJSON(forcarReset = false) {
             cotacaoDolar = Number(dados.cotacaoDolar);
         }
         salvarCatalogoNoStorage();
+        sincronizarCarrinhoComCatalogo(); 
         atualizarContador();
         renderizarGaleria();
     } catch (erro) {
@@ -448,7 +459,8 @@ function renderizarHistoricoPedidos() {
         const itens = document.createElement("ul");
         const linhas = pedido.itens.map((item) => {
             const li = document.createElement("li");
-            li.textContent = `${item.qtd}x ${item.nome} (Tam: ${item.tamanho})`;
+            const qtdItem = item.qtd ?? item.quantidade ?? 1;
+            li.textContent = `${qtdItem}x ${item.nome} (Tam: ${item.tamanho})`;
             return li;
         });
         itens.replaceChildren(...linhas);
@@ -550,13 +562,16 @@ function esvaziarCarrinho() {
 function totalCarrinho() {
     let total = 0;
     carrinho.forEach((item) => {
-        total = total + buscarProduto(item.id).preco * item.qtd;
+        const peca = buscarProduto(item.id);
+        if (peca) total = total + peca.preco * item.qtd;
     });
     return total;
 }
 
 function renderizarCarrinho() {
-    const linhas = carrinho.map((item) => {
+    const linhas = carrinho
+    .filter((item) => Boolean(buscarProduto(item.id)))
+    .map((item) => {
         const peca = buscarProduto(item.id);
 
         const linha = document.createElement("div");
@@ -692,11 +707,6 @@ btnFecharPedidosEl.addEventListener("click", fecharTodosModais);
 btnVoltarLojaEl.addEventListener("click", fecharTodosModais);
 btnLimparHistoricoEl.addEventListener("click", limparHistoricoPedidos);
 btnIrCheckoutEl.addEventListener("click", abrirModalCheckout);
-
-btnRestaurarEstoqueEl.addEventListener("click", async () => {
-    await carregarDadosJSON(true);
-    mostrarAviso("Estoque inicial restaurado.");
-});
 
 inputCepEl.addEventListener("input", (e) => {
     let valor = e.target.value.replace(/\D/g, "").slice(0, 8);

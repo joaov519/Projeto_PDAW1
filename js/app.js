@@ -1,12 +1,11 @@
-const STORAGE_KEYS = {
-    CATALOGO: "gjjm_catalogo",
-    COTACAO: "gjjm_cotacao",
-    CARRINHO: "gjjm_carrinho",
-    PEDIDOS: "gjjm_pedidos",
-    PRODUTO_ATUAL: "gjjm_produto_selecionado",
-};
+import {
+    observarProdutos, observarPedidos,
+    atualizarEstoque, salvarPedido, excluirPedido,
+} from "./banco.js";
 
-const TAMANHOS = ["P", "M", "G"];
+// O carrinho continua no localStorage (é dado do visitante, não dado da loja).
+// Produtos, estoque e pedidos ficam no Firestore.
+const CHAVE_CARRINHO = "gjjm_carrinho";
 
 function carregar(chave, padrao) {
     try {
@@ -25,13 +24,7 @@ function salvar(chave, valor) {
     }
 }
 
-function salvarCatalogoNoStorage() {
-    salvar(STORAGE_KEYS.CATALOGO, {
-        versaoEstoque: 1,
-        cotacaoDolar: cotacaoDolar,
-        produtos: listaProdutos,
-    });
-}
+const TAMANHOS = ["P", "M", "G"];
 
 // ---------- Funções auxiliares ----------
 const buscarProduto = (id) => listaProdutos.filter((p) => p.id === id)[0];
@@ -44,15 +37,15 @@ const mesmoItem = (item, id, tamanho) =>
     item.id === id && item.tamanho === tamanho;
 
 let listaProdutos = [];
-let cotacaoDolar = 5.4;
-let carrinho = carregar(STORAGE_KEYS.CARRINHO, [])
+const cotacaoDolar = 5.2;
+let carrinho = carregar(CHAVE_CARRINHO, [])
     .filter((item) => item && item.id && item.tamanho)
     .map((item) => ({
-        id: Number(item.id),
+        id: String(item.id),
         tamanho: item.tamanho,
         qtd: Number(item.qtd ?? item.quantidade) || 1,
     }));
-let historicoPedidos = carregar(STORAGE_KEYS.PEDIDOS, []);
+let historicoPedidos = [];
 
 const galeria = document.querySelector(".galeria");
 const contador = document.querySelector("#contador");
@@ -123,43 +116,24 @@ function sincronizarCarrinhoComCatalogo() {
     const filtrado = carrinho.filter((item) => Boolean(buscarProduto(item.id)));
     if (filtrado.length !== carrinho.length) {
         carrinho = filtrado;
-        salvar(STORAGE_KEYS.CARRINHO, carrinho);
+        salvar(CHAVE_CARRINHO, carrinho);
     }
 }
 
-// Busca os produtos do localStorage (se já houver cache) ou do arquivo JSON
-async function carregarDadosJSON(forcarReset = false) {
-    if (!forcarReset) {
-        const dadosCache = carregar(STORAGE_KEYS.CATALOGO, null);
-        if (
-            dadosCache &&
-            dadosCache.versaoEstoque === 1 &&
-            Array.isArray(dadosCache.produtos)
-        ) {
-            cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
-            listaProdutos = dadosCache.produtos;
-            sincronizarCarrinhoComCatalogo(); 
-            atualizarContador();
-            renderizarGaleria();
-            return;
-        }
-    }
-    try {
-        const resposta = await fetch("./dados/produtos.json");
-        if (!resposta.ok) throw new Error("Erro ao carregar produtos.json");
-        const dados = await resposta.json();
-        listaProdutos = dados.produtos || [];
-        if (dados.cotacaoDolar) {
-            cotacaoDolar = Number(dados.cotacaoDolar);
-        }
-        salvarCatalogoNoStorage();
-        sincronizarCarrinhoComCatalogo(); 
+// Escuta o Firestore: sempre que alguém muda um produto, a vitrine se atualiza
+function iniciarFirestore() {
+    observarProdutos((lista) => {
+        listaProdutos = lista;
+        if (lista.length > 0) sincronizarCarrinhoComCatalogo();
         atualizarContador();
         renderizarGaleria();
-    } catch (erro) {
-        console.error("Erro ao carregar os produtos:", erro);
-        contador.textContent = "Não foi possível carregar os produtos.";
-    }
+        renderizarCarrinho();
+    });
+
+    observarPedidos((lista) => {
+        historicoPedidos = lista;
+        renderizarHistoricoPedidos();
+    });
 }
 
 function obterProdutosFiltrados() {
@@ -285,7 +259,7 @@ function renderizarGaleria() {
         .join("");
     galeria.querySelectorAll(".btn-add").forEach((botao) => {
         botao.addEventListener("click", () => {
-            const peca = buscarProduto(Number(botao.dataset.id));
+            const peca = buscarProduto(botao.dataset.id);
             if (peca) {
                 abrirModalSelecaoTamanho(peca);
             }
@@ -393,41 +367,27 @@ function atualizarContadorCarrinho() {
 }
 
 function atualizarCarrinho() {
-    salvar(STORAGE_KEYS.CARRINHO, carrinho);
+    salvar(CHAVE_CARRINHO, carrinho);
     atualizarContadorCarrinho();
     renderizarCarrinho();
 }
 
 function darBaixaNoEstoque(itensComprados) {
     itensComprados.forEach((item) => {
-        listaProdutos = listaProdutos.map((peca) => {
-            if (peca.id !== item.id) return peca;
-            const novoEstoque = {
-                ...peca.estoque,
-                [item.tamanho]: Math.max(
-                    0,
-                    obterEstoqueTamanho(peca, item.tamanho) - item.qtd,
-                ),
-            };
-            return { ...peca, estoque: novoEstoque };
-        });
+        const peca = buscarProduto(item.id);
+        if (!peca) return;
+        const novoEstoque = {
+            ...peca.estoque,
+            [item.tamanho]: Math.max(0, obterEstoqueTamanho(peca, item.tamanho) - item.qtd),
+        };
+        atualizarEstoque(item.id, novoEstoque).catch((erro) =>
+            console.error("Erro ao atualizar o estoque:", erro),
+        );
     });
-    salvarCatalogoNoStorage();
 }
 
-function adicionarPedido(novoPedido) {
-    const novoHistorico = [novoPedido, ...historicoPedidos];
-    if (!salvar(STORAGE_KEYS.PEDIDOS, novoHistorico)) return false;
-
-    historicoPedidos = novoHistorico;
-    renderizarHistoricoPedidos();
-    return true;
-}
-
-function limparHistoricoPedidos() {
-    historicoPedidos = [];
-    salvar(STORAGE_KEYS.PEDIDOS, historicoPedidos);
-    renderizarHistoricoPedidos();
+async function limparHistoricoPedidos() {
+    historicoPedidos.forEach((pedido) => excluirPedido(pedido.docId));
     mostrarAviso("Histórico de pedidos removido.");
 }
 
@@ -714,7 +674,7 @@ inputCepEl.addEventListener("input", (e) => {
     e.target.value = valor;
 });
 
-formCheckoutEl.addEventListener("submit", (evento) => {
+formCheckoutEl.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     if (!validarCheckout()) return;
 
@@ -724,7 +684,7 @@ formCheckoutEl.addEventListener("submit", (evento) => {
     const total = totalCarrinho();
 
     const novoPedido = {
-        id: (historicoPedidos[0]?.id ?? 1000) + 1,
+        id: Math.floor(1000 + Math.random() * 9000),
         cliente: nome,
         cep: cep,
         pagamento: formaPagamento,
@@ -740,12 +700,14 @@ formCheckoutEl.addEventListener("submit", (evento) => {
         })),
     };
 
-    if (!adicionarPedido(novoPedido)) {
-        mostrarAviso("Não foi possível salvar o pedido no navegador.");
+    try {
+        await salvarPedido(novoPedido);
+        darBaixaNoEstoque(carrinho);
+    } catch (erro) {
+        console.error("Erro ao salvar o pedido:", erro);
+        mostrarAviso("Não foi possível salvar o pedido. Tente novamente.");
         return;
     }
-
-    darBaixaNoEstoque(carrinho);
 
     carrinho = [];
     atualizarCarrinho();
@@ -832,19 +794,8 @@ galeria.addEventListener(
     true,
 );
 
-galeria.addEventListener("click", (e) => {
-    const linkProduto = e.target.closest("[data-ir-produto]");
-    if (linkProduto) {
-        const idPeca = Number(linkProduto.dataset.irProduto);
-        const peca = buscarProduto(idPeca);
-        if (peca) {
-            salvar(STORAGE_KEYS.PRODUTO_ATUAL, peca);
-        }
-    }
-});
-
 // Inicia carregando os produtos e verificando se veio ?categoria= na URL
-window.onload = async () => {
+window.onload = () => {
     const paramsUrl = new URLSearchParams(window.location.search);
     const catUrl = paramsUrl.get("categoria");
     if (catUrl) {
@@ -856,7 +807,7 @@ window.onload = async () => {
             );
         });
     }
-    await carregarDadosJSON();
+    iniciarFirestore();
     atualizarContadorCarrinho();
     renderizarHistoricoPedidos();
 };

@@ -1,49 +1,6 @@
-const STORAGE_KEYS = {
-    CATALOGO: "gjjm_catalogo",
-    COTACAO: "gjjm_cotacao",
-    CARRINHO: "gjjm_carrinho",
-    PEDIDOS: "gjjm_pedidos",
-    PRODUTO_ATUAL: "gjjm_produto_selecionado",
-};
+import { observarProdutos, excluirProduto, importarProdutosDoJSON } from "./banco.js";
 
 let listaProdutos = [];
-let cotacaoDolar = 5.4;
-
-function carregar(chave, padrao) {
-    try {
-        return JSON.parse(localStorage.getItem(chave)) ?? padrao;
-    } catch {
-        return padrao;
-    }
-}
-
-function salvar(chave, valor) {
-    localStorage.setItem(chave, JSON.stringify(valor));
-}
-
-function salvarCatalogoNoStorage() {
-    salvar(STORAGE_KEYS.CATALOGO, {
-        versaoEstoque: 1,
-        cotacaoDolar: cotacaoDolar,
-        produtos: listaProdutos,
-    });
-}
-
-async function carregarDadosJSON() {
-    const dadosCache = carregar(STORAGE_KEYS.CATALOGO, null);
-    if (dadosCache && Array.isArray(dadosCache.produtos)) {
-        cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
-        listaProdutos = dadosCache.produtos;
-        renderizarTabela();
-        return;
-    }
-    const resposta = await fetch("./dados/produtos.json");
-    const dados = await resposta.json();
-    listaProdutos = dados.produtos || [];
-    cotacaoDolar = Number(dados.cotacaoDolar) || 5.4;
-    salvarCatalogoNoStorage();
-    renderizarTabela();
-}
 
 const tbody = document.querySelector("#tbody-produtos");
 
@@ -63,7 +20,7 @@ function renderizarTabela() {
             const est = peca.estoque || {};
             return `
                 <tr>
-                    <td>#${peca.id}</td>
+                    <td>#${peca.codigo}</td>
                     <td><img src="${peca.imagem}" alt="${peca.nome}" width="50"></td>
                     <td>${peca.nome}</td>
                     <td>${peca.categoria}</td>
@@ -81,29 +38,32 @@ function renderizarTabela() {
     // Liga o evento de clique nos botões Excluir recém-criados
     tbody.querySelectorAll(".btn-excluir").forEach((botao) => {
         botao.addEventListener("click", () => {
-            excluirPeca(Number(botao.dataset.id));
+            excluirPeca(botao.dataset.id);
         });
     });
 }
 
-function excluirPeca(id) {
+async function excluirPeca(id) {
     if (!confirm("Deseja realmente excluir esta peça?")) return;
 
-    listaProdutos = listaProdutos.filter((peca) => peca.id !== id);
-    salvarCatalogoNoStorage();
-
-    // Opcional: remove a peça do carrinho também se ela estiver lá
-    const carrinho = carregar(STORAGE_KEYS.CARRINHO, []);
-    salvar(
-        STORAGE_KEYS.CARRINHO,
-        carrinho.filter((item) => item.id !== id),
-    );
-    const produtoAtual = carregar(STORAGE_KEYS.PRODUTO_ATUAL, null);
-    if (produtoAtual && Number(produtoAtual.id) === id) {
-        localStorage.removeItem(STORAGE_KEYS.PRODUTO_ATUAL);
+    try {
+        await excluirProduto(id);
+    } catch (erro) {
+        console.error("Erro ao excluir:", erro);
+        alert("Não foi possível excluir a peça.");
     }
-
-    renderizarTabela();
 }
 
-window.onload = () => carregarDadosJSON();
+// Tempo real: a tabela se atualiza sozinha quando o banco muda
+observarProdutos((lista) => {
+    listaProdutos = lista;
+    renderizarTabela();
+});
+
+// Botão de carga inicial: copia o dados/produtos.json para o Firestore (clicar uma vez só)
+document.querySelector("#btn-importar-produtos").addEventListener("click", () => {
+    if (!confirm("Copiar os produtos do produtos.json para o Firestore? Faça isso só uma vez.")) return;
+    importarProdutosDoJSON()
+        .then((total) => alert(`${total} produtos enviados para o Firestore.`))
+        .catch((erro) => console.error("Erro ao importar produtos:", erro));
+});

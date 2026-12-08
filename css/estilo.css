@@ -57,9 +57,11 @@ body {
 }
 .acoes-topo {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     margin-left: auto;
+    max-width: 100%;
 }
 
 .botoes-categorias {

@@ -1,9 +1,8 @@
-const STORAGE_KEY_CATALOGO = "gjjm_catalogo";
-const COTACAO_PADRAO = 5.4;
+import { observarProdutos, criarProduto } from "./banco.js";
+
 const TAMANHOS_DISPONIVEIS = ["P", "M", "G", "GG"];
 const MAX_IMAGENS = 5;
 
-let cotacaoAtual = COTACAO_PADRAO;
 let listaProdutos = [];
 
 const containerOpcoesEl = document.getElementById("opcoes-content");
@@ -22,46 +21,10 @@ function mostrarAviso(texto) {
     }, 3000);
 }
 
-function salvarCatalogo(produtos) {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY_CATALOGO,
-            JSON.stringify({
-                versaoEstoque: 1,
-                cotacaoDolar: cotacaoAtual,
-                produtos,
-            }),
-        );
-        return true;
-    } catch {
-        return false;
-    }
-}
-
-async function carregarCatalogo() {
-    try {
-        const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY_CATALOGO));
-        if (salvo && Array.isArray(salvo.produtos)) {
-            cotacaoAtual = Number(salvo.cotacaoDolar) || COTACAO_PADRAO;
-            listaProdutos = salvo.produtos;
-            return;
-        }
-    } catch {
-        // segue para o fallback do JSON
-    }
-
-    try {
-        const resposta = await fetch("./dados/produtos.json");
-        if (!resposta.ok) throw new Error("Falha ao carregar produtos.json");
-        const dados = await resposta.json();
-        cotacaoAtual = Number(dados.cotacaoDolar) || COTACAO_PADRAO;
-        listaProdutos = Array.isArray(dados.produtos) ? dados.produtos : [];
-        salvarCatalogo(listaProdutos);
-    } catch (erro) {
-        console.error("Erro ao carregar catálogo inicial:", erro);
-        listaProdutos = [];
-    }
-}
+// Mantém listaProdutos atualizada (usada para calcular o próximo código)
+observarProdutos((lista) => {
+    listaProdutos = lista;
+});
 
 function criarLinhaImagem(valorInicial = "", permiteRemover = false) {
     const linha = document.createElement("div");
@@ -96,7 +59,7 @@ function atualizarEstadoBotaoAdicionarImagem() {
     if (!listaImagensEl || !btnAddImg) return;
 
     const totalAtual = listaImagensEl.querySelectorAll(".linha-caminho-img").length;
-    btnAddImg.disabled = totalCampos >= MAX_IMAGENS;
+    btnAddImg.disabled = totalAtual >= MAX_IMAGENS;
 }
 
 function renderizarFormulario() {
@@ -246,17 +209,17 @@ function lerDadosDoFormulario() {
     };
 }
 
-function proximoId() {
+function proximoCodigo() {
     if (!Array.isArray(listaProdutos) || listaProdutos.length === 0) {
         return 1;
     }
     const maiorId = Math.max(
-        ...listaProdutos.map((peca) => Number(peca.id) || 0),
+        ...listaProdutos.map((peca) => Number(peca.codigo) || 0),
     );
     return maiorId + 1;
 }
 
-function adicionarPeca() {
+async function adicionarPeca() {
     const dados = lerDadosDoFormulario();
     const erroEl = document.getElementById("msg-erro-form");
 
@@ -290,7 +253,7 @@ function adicionarPeca() {
         dados.imagens[0] || "./img/logo/logo sem fundo.png";
 
     const novaPeca = {
-        id: proximoId(),
+        codigo: proximoCodigo(),
         nome: dados.nome,
         resumo: dados.resumo,
         categoria: dados.categoria,
@@ -301,10 +264,11 @@ function adicionarPeca() {
         galeria: dados.imagens.length > 0 ? dados.imagens : [imagemPrincipal],
     };
 
-    listaProdutos = [...listaProdutos, novaPeca];
-
-    if (!salvarCatalogo(listaProdutos)) {
-        erroEl.textContent = "Não foi possível salvar a peça no armazenamento local.";
+    try {
+        await criarProduto(novaPeca);
+    } catch (erro) {
+        console.error("Erro ao salvar a peça:", erro);
+        erroEl.textContent = "Não foi possível salvar a peça no Firestore.";
         erroEl.hidden = false;
         return;
     }
@@ -315,7 +279,6 @@ function adicionarPeca() {
     }, 500);
 }
 
-window.addEventListener("DOMContentLoaded", async () => {
-    await carregarCatalogo();
+window.addEventListener("DOMContentLoaded", () => {
     renderizarFormulario();
 });

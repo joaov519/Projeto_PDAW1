@@ -1,15 +1,8 @@
-const STORAGE_KEYS = {
-    CATALOGO: "gjjm_catalogo",
-    COTACAO: "gjjm_cotacao",
-    CARRINHO: "gjjm_carrinho",
-    PEDIDOS: "gjjm_pedidos",
-    PRODUTO_ATUAL: "gjjm_produto_selecionado",
-};
+import { observarProdutos, alterarProduto } from "./banco.js";
 
 const MAX_IMAGENS = 5;
 
 let listaProdutos = [];
-let cotacaoDolar = 5.4;
 
 const opcoesContent = document.querySelector("#opcoes-content");
 
@@ -27,61 +20,11 @@ function mostrarAviso(texto) {
     }, 3000);
 }
 
-function carregar(chave, padrao) {
-    try {
-        return JSON.parse(localStorage.getItem(chave)) ?? padrao;
-    } catch {
-        return padrao;
-    }
-}
-
-function salvar(chave, valor) {
-    try {
-        localStorage.setItem(chave, JSON.stringify(valor));
-        return true;
-    } catch {
-        return false;
-    }
-}
-
-function salvarCatalogoNoStorage() {
-    return salvar(STORAGE_KEYS.CATALOGO, {
-        versaoEstoque: 1,
-        cotacaoDolar: cotacaoDolar,
-        produtos: listaProdutos,
-    });
-}
-
-async function carregarDadosJSON() {
-    const dadosCache = carregar(STORAGE_KEYS.CATALOGO, null);
-    if (dadosCache && Array.isArray(dadosCache.produtos)) {
-        cotacaoDolar = Number(dadosCache.cotacaoDolar) || 5.4;
-        listaProdutos = dadosCache.produtos;
-        return;
-    }
-
-    try {
-        const resposta = await fetch("./dados/produtos.json");
-        if (!resposta.ok) throw new Error("Falha ao carregar produtos.json");
-        const dados = await resposta.json();
-        listaProdutos = Array.isArray(dados.produtos) ? dados.produtos : [];
-        cotacaoDolar = Number(dados.cotacaoDolar) || 5.4;
-        salvarCatalogoNoStorage();
-    } catch (erro) {
-        console.error("Erro ao carregar catálogo:", erro);
-        listaProdutos = [];
-    }
-}
-
 function obterIdDaUrl() {
     const params = new URLSearchParams(window.location.search);
     const idParam = params.get("id");
     if (!idParam || idParam.trim() === "") return null;
-
-    const idNumero = Number(idParam);
-    if (!Number.isInteger(idNumero) || idNumero <= 0) return null;
-
-    return idNumero;
+    return idParam;
 }
 
 function renderizarErro(mensagem) {
@@ -281,7 +224,7 @@ function renderizarFormularioEdicao(peca) {
     const formEditar = document.querySelector("#form-editar");
     formEditar.addEventListener("submit", (evento) => {
         evento.preventDefault();
-        alterarPeca(Number(peca.id));
+        alterarPeca(peca.id);
     });
 }
 
@@ -323,7 +266,7 @@ function lerDadosDoFormulario() {
     };
 }
 
-function alterarPeca(id) {
+async function alterarPeca(id) {
     const dados = lerDadosDoFormulario();
     const erroEl = document.querySelector("#msg-erro-form");
 
@@ -353,23 +296,22 @@ function alterarPeca(id) {
 
     erroEl.hidden = true;
 
-    listaProdutos = listaProdutos.map((peca) => {
-        if (Number(peca.id) !== id) return peca;
-        return {
-            ...peca,
-            nome: dados.nome,
-            resumo: dados.resumo,
-            categoria: dados.categoria,
-            preco: dados.preco,
-            tamanhos: dados.tamanhos,
-            estoque: dados.estoque,
-            imagem: dados.imagem,
-            galeria: dados.galeria,
-        };
-    });
+    const camposAlterados = {
+        nome: dados.nome,
+        resumo: dados.resumo,
+        categoria: dados.categoria,
+        preco: dados.preco,
+        tamanhos: dados.tamanhos,
+        estoque: dados.estoque,
+        imagem: dados.imagem,
+        galeria: dados.galeria,
+    };
 
-    if (!salvarCatalogoNoStorage()) {
-        erroEl.textContent = "Não foi possível salvar as alterações no armazenamento local.";
+    try {
+        await alterarProduto(id, camposAlterados);
+    } catch (erro) {
+        console.error("Erro ao alterar a peça:", erro);
+        erroEl.textContent = "Não foi possível salvar as alterações no Firestore.";
         erroEl.hidden = false;
         return;
     }
@@ -380,8 +322,13 @@ function alterarPeca(id) {
     }, 500);
 }
 
-window.addEventListener("DOMContentLoaded", async () => {
-    await carregarDadosJSON();
+let formularioPronto = false;
+
+// Tempo real: monta o formulário na primeira leitura (depois não redesenha, para não apagar o que a pessoa digitou)
+observarProdutos((lista) => {
+    listaProdutos = lista;
+    if (formularioPronto) return;
+    formularioPronto = true;
 
     const idPeca = obterIdDaUrl();
     if (!idPeca) {
@@ -389,15 +336,13 @@ window.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    const pecaEncontrada = listaProdutos.find(
-        (peca) => Number(peca.id) === idPeca,
-    );
+    const pecaEncontrada = listaProdutos.find((peca) => peca.id === idPeca);
 
     if (!pecaEncontrada) {
         renderizarErro(`Nenhuma peça encontrada com o ID #${idPeca}.`);
         return;
     }
 
-    document.title = `Editar Peça #${pecaEncontrada.id} — SwagStore`;
+    document.title = `Editar Peça #${pecaEncontrada.codigo} — SwagStore`;
     renderizarFormularioEdicao(pecaEncontrada);
 });

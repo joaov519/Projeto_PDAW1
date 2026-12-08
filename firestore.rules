@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Catálogo da loja
+    match /produtos/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.nome is string
+                            && request.resource.data.nome.size() > 0
+                            && request.resource.data.nome.size() <= 120
+                            && request.resource.data.preco is number
+                            && request.resource.data.preco >= 0
+                            && request.resource.data.estoque is map
+                            && request.resource.data.tamanhos is list;
+      allow delete: if true;
+    }
+
+    // Pedidos feitos na loja (não podem ser alterados depois de criados)
+    match /pedidos/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.cliente is string
+                    && request.resource.data.cliente.size() > 0
+                    && request.resource.data.itens is list
+                    && request.resource.data.itens.size() > 0
+                    && request.resource.data.itens.size() <= 50;
+      allow update: if false;
+      allow delete: if true;
+    }
+  }
+}

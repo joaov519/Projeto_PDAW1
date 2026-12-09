@@ -78,7 +78,7 @@ function criarLinhaImagem(valorInicial = "", permiteRemover = false) {
 function renderizarFormularioEdicao(peca) {
     opcoesContent.innerHTML = `
         <section class="card-form-admin">
-            <h2 class="modal-titulo">Alterar Peça #${peca.id}</h2>
+            <h2 class="modal-titulo">Alterar Peça #${peca.codigo}</h2>
             <form id="form-editar" novalidate>
                 <div class="campo-grupo">
                     <label for="nome">Nome:</label>
